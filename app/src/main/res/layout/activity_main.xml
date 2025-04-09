@@ -7,13 +7,44 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-    <TextView
+    <LinearLayout
+        android:id="@+id/linearLayout"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginTop="200dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Start Page"
+            android:textSize="40sp"
+            tools:layout_editor_absoluteX="113dp"
+            tools:layout_editor_absoluteY="114dp" />
+
+        <Button
+            android:id="@+id/moveToPage1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Blackjack" />
+
+        <Button
+            android:id="@+id/movetoPage2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Slots" />
+
+        <Button
+            android:id="@+id/movetoPage3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Statistics" />
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -20,5 +20,9 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        PageMovement.pageMoving(this, R.id.moveToPage1, Page1.class); // calls page moving method to allow buttons to move pages
+        PageMovement.pageMoving(this, R.id.movetoPage2, Page2.class);
+        PageMovement.pageMoving(this, R.id.movetoPage3, Page3.class);
     }
 }
