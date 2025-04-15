@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:backgroundTint="@color/white"
     tools:context=".MainActivity">
 
     <LinearLayout
@@ -23,28 +24,44 @@
             android:id="@+id/textView2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Start Page"
-            android:textSize="40sp"
+            android:fontFamily="cursive"
+            android:text="Casino App"
+            android:textAllCaps="false"
+            android:textSize="70dp"
+            android:textStyle="bold"
             tools:layout_editor_absoluteX="113dp"
             tools:layout_editor_absoluteY="114dp" />
 
-        <Button
-            android:id="@+id/moveToPage1"
+        <TextView
+            android:id="@+id/textView3"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Blackjack" />
+            android:text="By High-Stakes Studios"
+            android:textSize="24sp" />
+
+        <Button
+            android:id="@+id/moveToPage1"
+            android:layout_width="135dp"
+            android:layout_height="wrap_content"
+            android:text="Blackjack"
+            app:icon="@android:drawable/ic_media_play"
+            app:iconTint="#FFEB3B" />
 
         <Button
             android:id="@+id/movetoPage2"
-            android:layout_width="wrap_content"
+            android:layout_width="135dp"
             android:layout_height="wrap_content"
-            android:text="Slots" />
+            android:text="Slots"
+            app:icon="@android:drawable/ic_media_play"
+            app:iconTint="#FFEB3B" />
 
         <Button
             android:id="@+id/movetoPage3"
-            android:layout_width="wrap_content"
+            android:layout_width="135dp"
             android:layout_height="wrap_content"
-            android:text="Statistics" />
+            android:text="Statistics"
+            app:icon="@android:drawable/ic_media_play"
+            app:iconTint="#FFEB3B" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
