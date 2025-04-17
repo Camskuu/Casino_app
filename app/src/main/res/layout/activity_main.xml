@@ -10,7 +10,7 @@
     tools:context=".MainActivity">
 
     <ImageView
-        android:id="@+id/imageView3"
+        android:id="@+id/StartPage_Background"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:rotation="90"
@@ -24,7 +24,7 @@
         android:id="@+id/linearLayout"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="200dp"
+        android:layout_marginTop="140dp"
         android:gravity="center_horizontal"
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
@@ -43,6 +43,12 @@
             android:textStyle="bold"
             tools:layout_editor_absoluteX="113dp"
             tools:layout_editor_absoluteY="114dp" />
+
+        <ImageView
+            android:id="@+id/Casino_Logo"
+            android:layout_width="250dp"
+            android:layout_height="250dp"
+            app:srcCompat="@drawable/casino_logo" />
 
         <TextView
             android:id="@+id/textView3"
