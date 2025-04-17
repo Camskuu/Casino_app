@@ -1,4 +1,4 @@
-package Casino.app;
+package Casino.app.controller;
 
 import android.app.Activity;
 import android.widget.Button;

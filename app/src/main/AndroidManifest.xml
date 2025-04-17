@@ -13,16 +13,16 @@
         android:theme="@style/Theme.MyApplication"
         tools:targetApi="31">
         <activity
-            android:name=".Page3"
+            android:name=".controller.Page3"
             android:exported="false" />
         <activity
-            android:name=".Page2"
+            android:name=".controller.Page2"
             android:exported="false" />
         <activity
-            android:name=".Page1"
+            android:name=".controller.Page1"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".controller.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
