@@ -19,7 +19,7 @@
             android:name=".controller.Page2"
             android:exported="false" />
         <activity
-            android:name=".controller.Page1"
+            android:name=".controller.Blackjack"
             android:exported="false" />
         <activity
             android:name=".controller.MainActivity"
