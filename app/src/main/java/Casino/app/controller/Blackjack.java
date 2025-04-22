@@ -100,7 +100,7 @@ public class Blackjack extends AppCompatActivity {
     }
 
     private void updateUI(boolean showDealerFull) {
-        playerText.setText("Player:\n" + playerHand.displayHand(true));
-        dealerText.setText("Dealer:\n" + dealerHand.displayHand(showDealerFull));
+        playerText.setText("Player:\n " + playerHand.displayHand(true));
+        dealerText.setText("Dealer:\n " + dealerHand.displayHand(showDealerFull));
     }
 }

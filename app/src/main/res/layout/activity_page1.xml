@@ -10,6 +10,7 @@
         android:id="@+id/dealerHand"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:lines="10"
         android:text="Dealer's Hand"
         android:textSize="18sp"
         android:padding="8dp" />
@@ -18,6 +19,7 @@
         android:id="@+id/playerHand"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:lines="10"
         android:text="Player's Hand"
         android:textSize="18sp"
         android:padding="8dp" />

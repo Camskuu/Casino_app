@@ -36,14 +36,16 @@ public class Hand {
         return value;
     }
 
-    public void showHand(boolean showAll) {
+    public String displayHand(boolean showAll) {
+        StringBuilder result = new StringBuilder();
         for (int i = 0; i < cards.size(); i++) {
             if (!showAll && i == 0) {
-                System.out.println("[Hidden Card]");
+                result.append("[Hidden Card]\n");
             } else {
-                System.out.println(cards.get(i));
+                result.append(cards.get(i).toString()).append("\n");
             }
         }
+        return result.toString();
     }
 
     public boolean isBust() {

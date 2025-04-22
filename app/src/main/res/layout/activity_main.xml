@@ -63,8 +63,7 @@
             android:id="@+id/moveToPage1"
             android:layout_width="135dp"
             android:layout_height="wrap_content"
-            android:drawableBottom="@android:drawable/button_onoff_indicator_off"
-            android:text="Blackjack"
+            app:icon="@android:drawable/ic_media_play"            android:text="Blackjack"
             app:iconTint="#FFEB3B" />
 
         <Button
