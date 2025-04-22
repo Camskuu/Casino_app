@@ -1,7 +1,6 @@
 package Casino.app.controller;
 
 import android.os.Bundle;
-
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -9,20 +8,99 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import Casino.app.R;
+import Casino.app.model.blackjack.Deck;
+import Casino.app.model.blackjack.Hand;
+
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.view.View;
+import android.widget.*;
 
 public class Blackjack extends AppCompatActivity {
+
+    private Deck deck;
+    private Hand playerHand;
+    private Hand dealerHand;
+
+    private TextView playerText;
+    private TextView dealerText;
+    private TextView statusText;
+    private Button hitButton;
+    private Button standButton;
+    private Button newGameButton;
+
+    private boolean gameOver = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_page1);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
 
-        PageMovement.pageMoving(this, R.id.moveToStart, MainActivity.class);
+        playerText = findViewById(R.id.playerHand);
+        dealerText = findViewById(R.id.dealerHand);
+        statusText = findViewById(R.id.status);
+        hitButton = findViewById(R.id.hitButton);
+        standButton = findViewById(R.id.standButton);
+        newGameButton = findViewById(R.id.newGameButton);
+
+        newGameButton.setOnClickListener(v -> startGame());
+        hitButton.setOnClickListener(v -> hit());
+        standButton.setOnClickListener(v -> stand());
+
+        startGame();
+    }
+
+    private void startGame() {
+        deck = new Deck();
+        playerHand = new Hand();
+        dealerHand = new Hand();
+        gameOver = false;
+
+        playerHand.addCard(deck.drawCard());
+        dealerHand.addCard(deck.drawCard());
+        playerHand.addCard(deck.drawCard());
+        dealerHand.addCard(deck.drawCard());
+
+        updateUI(false);
+        statusText.setText("Your move!");
+    }
+
+    private void hit() {
+        if (gameOver) return;
+
+        playerHand.addCard(deck.drawCard());
+        updateUI(false);
+
+        if (playerHand.isBust()) {
+            statusText.setText("You busted! Dealer wins.");
+            gameOver = true;
+        }
+    }
+
+    private void stand() {
+        if (gameOver) return;
+
+        while (dealerHand.getValue() < 17) {
+            dealerHand.addCard(deck.drawCard());
+        }
+
+        updateUI(true);
+        int playerValue = playerHand.getValue();
+        int dealerValue = dealerHand.getValue();
+
+        if (dealerHand.isBust() || playerValue > dealerValue) {
+            statusText.setText("You win!");
+        } else if (dealerValue > playerValue) {
+            statusText.setText("Dealer wins!");
+        } else {
+            statusText.setText("It's a tie!");
+        }
+
+        gameOver = true;
+    }
+
+    private void updateUI(boolean showDealerFull) {
+        playerText.setText("Player:\n" + playerHand.displayHand(true));
+        dealerText.setText("Dealer:\n" + dealerHand.displayHand(showDealerFull));
     }
 }
