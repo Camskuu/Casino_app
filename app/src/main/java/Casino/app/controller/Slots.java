@@ -16,15 +16,18 @@ import java.util.Random;
 
 import Casino.app.R;
 import Casino.app.model.slots.Wheel;
+import Casino.app.controller.Statistics;
 
 public class Slots extends AppCompatActivity {
-    private TextView winStatus;
+    private TextView winStatus, chipsNum, betAmountView;
     private ImageView img1, img2, img3;
     private Wheel wheel1, wheel2, wheel3;
-    private Button spinner;
+    private Button spinner, increaseBet, decreaseBet;
     private boolean isStarted;
     private int wins = 0;
     private int losses = 0;
+    private int betAmount = 10;
+    private int winnings;
     public static final Random RANDOM = new Random();
     public static long randomLong(long lower, long upper){
         return lower + (long) (RANDOM.nextDouble() * (upper-lower));
@@ -41,16 +44,43 @@ public class Slots extends AppCompatActivity {
         });
 
         PageMovement.pageMoving(this, R.id.moveToStart, MainActivity.class);
-
         img1 = findViewById(R.id.img1);
         img2 = findViewById(R.id.img2);
         img3 = findViewById(R.id.img3);
         spinner = findViewById(R.id.spinButton);
         winStatus = findViewById(R.id.winStatus);
+        chipsNum = findViewById(R.id.chipsAmount);
+        betAmountView = findViewById(R.id.betAmount);
+        increaseBet = findViewById(R.id.increaseBet);
+        decreaseBet = findViewById(R.id.decreaseBet);
 
+        chipsNum.setText("Number of chips: "+ Statistics.chips);
+
+        increaseBet.setOnClickListener(v -> {
+            if (betAmount < Statistics.chips) {
+                betAmount += 10;
+                betAmountView.setText("Current Bet: " + betAmount);
+            }
+        });
+
+        decreaseBet.setOnClickListener(v -> {
+            if (betAmount > 10) {
+                betAmount -= 10;
+                betAmountView.setText("Current Bet: " + betAmount);
+            }
+        });
         spinner.setOnClickListener(v -> {
             if (!isStarted) {
-                // Start the wheels
+                if (Statistics.chips < betAmount) {
+                    winStatus.setText("Not enough chips to bet!");
+                    return;
+                }
+
+                winnings = 0;
+
+                Statistics.chips -= betAmount;
+                chipsNum.setText("Number of chips: " + Statistics.chips);
+
                 wheel1 = new Wheel(img -> runOnUiThread(() -> img1.setImageResource(img)), 200, randomLong(0, 200));
                 wheel1.start();
 
@@ -70,25 +100,24 @@ public class Slots extends AppCompatActivity {
                     new Handler().postDelayed(() -> wheel2.stopWheel(), 500);
                     new Handler().postDelayed(() -> wheel3.stopWheel(), 1000);
 
-
                     new Handler().postDelayed(new Runnable() {
                         @Override
                         public void run() {
                             if (wheel1.isStopped && wheel2.isStopped && wheel3.isStopped) {
-                                if (wheel1.finalImageIndex == wheel2.finalImageIndex &&
-                                        wheel2.finalImageIndex == wheel3.finalImageIndex) {
+                                if (wheel1.finalImageIndex == wheel2.finalImageIndex && wheel2.finalImageIndex == wheel3.finalImageIndex) {
                                     winStatus.setText("You win big");
+                                    winnings = betAmount * 5;
                                     wins++;
-                                } else if (wheel1.finalImageIndex == wheel2.finalImageIndex ||
-                                        wheel2.finalImageIndex == wheel3.finalImageIndex ||
-                                        wheel1.finalImageIndex == wheel3.finalImageIndex) {
+                                } else if (wheel1.finalImageIndex == wheel2.finalImageIndex || wheel2.finalImageIndex == wheel3.finalImageIndex || wheel1.finalImageIndex == wheel3.finalImageIndex) {
                                     winStatus.setText("You win small");
+                                    winnings = betAmount * 2;
                                     wins++;
                                 } else {
                                     winStatus.setText("You lose");
                                     losses++;
                                 }
-
+                                Statistics.chips+=winnings;
+                                chipsNum.setText("Number of chips: " + Statistics.chips);
                                 spinner.setText("Start");
                                 isStarted = false;
                             } else {

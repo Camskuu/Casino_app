@@ -11,7 +11,7 @@ import androidx.core.view.WindowInsetsCompat;
 import Casino.app.R;
 
 public class Statistics extends AppCompatActivity {
-
+    public static int chips = 1000;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
