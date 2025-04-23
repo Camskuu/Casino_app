@@ -13,7 +13,7 @@
         android:theme="@style/Theme.MyApplication"
         tools:targetApi="31">
         <activity
-            android:name=".controller.Page3"
+            android:name=".controller.Statistics"
             android:exported="false" />
         <activity
             android:name=".controller.Slots"

@@ -10,7 +10,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import Casino.app.R;
 
-public class Page3 extends AppCompatActivity {
+public class Statistics extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
