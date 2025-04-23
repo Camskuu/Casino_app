@@ -1,5 +1,7 @@
 package Casino.app.model.slots;
 
+import java.util.Random;
+
 import Casino.app.R;
 
 public class Wheel extends Thread{
@@ -13,6 +15,10 @@ public class Wheel extends Thread{
     private long frameDuration;
     private long start;
     private boolean isStarted;
+    private int previousIndex = -1;
+    public int finalImageIndex;
+    public boolean isStopped;
+    private Random random = new Random();
 
     public Wheel(WheelListener wheelListener, long frameDuration, long start){
         this.wheelListener = wheelListener;
@@ -22,11 +28,13 @@ public class Wheel extends Thread{
         isStarted = true;
     }
     public void nextImg(){
-        currentIndex++;
+        int newIndex;
+        do {
+            newIndex = random.nextInt(imgs.length);
+        } while (newIndex == previousIndex);
 
-        if(currentIndex == imgs.length){
-            currentIndex = 0;
-        }
+        previousIndex = newIndex;
+        currentIndex = newIndex;
     }
     public void run(){
         try{
@@ -44,8 +52,10 @@ public class Wheel extends Thread{
             nextImg();
             if(wheelListener != null){
                 wheelListener.NewImage(imgs[currentIndex]);
+                finalImageIndex = currentIndex;
             }
         }
+        isStopped = true;
     }
     public void stopWheel(){
         isStarted = false;

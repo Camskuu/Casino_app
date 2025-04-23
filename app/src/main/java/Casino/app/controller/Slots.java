@@ -50,14 +50,14 @@ public class Slots extends AppCompatActivity {
 
         spinner.setOnClickListener(v -> {
             if (!isStarted) {
-
+                // Start the wheels
                 wheel1 = new Wheel(img -> runOnUiThread(() -> img1.setImageResource(img)), 200, randomLong(0, 200));
                 wheel1.start();
 
-                wheel2 = new Wheel(img -> runOnUiThread(() -> img2.setImageResource(img)), 200, randomLong(150, 400));
+                wheel2 = new Wheel(img -> runOnUiThread(() -> img2.setImageResource(img)), 200, randomLong(0, 200));
                 wheel2.start();
 
-                wheel3 = new Wheel(img -> runOnUiThread(() -> img3.setImageResource(img)), 200, randomLong(150, 400));
+                wheel3 = new Wheel(img -> runOnUiThread(() -> img3.setImageResource(img)), 200, randomLong(0, 200));
                 wheel3.start();
 
                 spinner.setText("Spinning");
@@ -65,23 +65,38 @@ public class Slots extends AppCompatActivity {
                 isStarted = true;
 
                 new Handler().postDelayed(() -> {
+
                     wheel1.stopWheel();
-                    wheel2.stopWheel();
-                    wheel3.stopWheel();
+                    new Handler().postDelayed(() -> wheel2.stopWheel(), 500);
+                    new Handler().postDelayed(() -> wheel3.stopWheel(), 1000);
 
-                    if (wheel1.currentIndex == wheel2.currentIndex && wheel2.currentIndex == wheel3.currentIndex) {
-                        winStatus.setText("You win big");
-                        wins++;
-                    } else if (wheel1.currentIndex == wheel2.currentIndex || wheel2.currentIndex == wheel3.currentIndex || wheel1.currentIndex == wheel3.currentIndex) {
-                        winStatus.setText("You win small");
-                        wins++;
-                    } else {
-                        winStatus.setText("You lose");
-                        losses++;
-                    }
 
-                    spinner.setText("Start");
-                    isStarted = false;
+                    new Handler().postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (wheel1.isStopped && wheel2.isStopped && wheel3.isStopped) {
+                                if (wheel1.finalImageIndex == wheel2.finalImageIndex &&
+                                        wheel2.finalImageIndex == wheel3.finalImageIndex) {
+                                    winStatus.setText("You win big");
+                                    wins++;
+                                } else if (wheel1.finalImageIndex == wheel2.finalImageIndex ||
+                                        wheel2.finalImageIndex == wheel3.finalImageIndex ||
+                                        wheel1.finalImageIndex == wheel3.finalImageIndex) {
+                                    winStatus.setText("You win small");
+                                    wins++;
+                                } else {
+                                    winStatus.setText("You lose");
+                                    losses++;
+                                }
+
+                                spinner.setText("Start");
+                                isStarted = false;
+                            } else {
+
+                                new Handler().postDelayed(this, 50);
+                            }
+                        }
+                    }, 50);
                 }, 2000);
             }
         });
