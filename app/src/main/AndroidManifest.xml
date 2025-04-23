@@ -16,7 +16,7 @@
             android:name=".controller.Page3"
             android:exported="false" />
         <activity
-            android:name=".controller.Page2"
+            android:name=".controller.Slots"
             android:exported="false" />
         <activity
             android:name=".controller.Blackjack"

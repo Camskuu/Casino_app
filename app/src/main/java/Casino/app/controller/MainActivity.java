@@ -24,7 +24,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         PageMovement.pageMoving(this, R.id.moveToPage1, Blackjack.class); // calls page moving method to allow buttons to move pages
-        PageMovement.pageMoving(this, R.id.movetoPage2, Page2.class);
+        PageMovement.pageMoving(this, R.id.movetoPage2, Slots.class);
         PageMovement.pageMoving(this, R.id.movetoPage3, Page3.class);
     }
 }
