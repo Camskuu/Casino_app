@@ -28,7 +28,7 @@ public class Blackjack extends AppCompatActivity {
     private Button hitButton;
     private Button standButton;
     private Button newGameButton;
-
+    private Button homeButton;
     private boolean gameOver = false;
 
     @Override
@@ -42,10 +42,13 @@ public class Blackjack extends AppCompatActivity {
         hitButton = findViewById(R.id.hitButton);
         standButton = findViewById(R.id.standButton);
         newGameButton = findViewById(R.id.newGameButton);
+        homeButton = findViewById(R.id.homeButton);
 
         newGameButton.setOnClickListener(v -> startGame());
         hitButton.setOnClickListener(v -> hit());
         standButton.setOnClickListener(v -> stand());
+        PageMovement.pageMoving(this, R.id.homeButton, MainActivity.class);
+
 
         startGame();
     }

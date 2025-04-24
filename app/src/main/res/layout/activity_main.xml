@@ -17,7 +17,7 @@
         android:rotationX="0"
         android:scaleX="2"
         android:scaleY="2"
-        android:tint="#6500BCD4"
+        android:tint="#7000BCD4"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/background_pattern" />
@@ -41,8 +41,10 @@
             android:fontFamily="cursive"
             android:text="Casino App"
             android:textAllCaps="false"
+            android:textColor="@color/Yellow"
             android:textSize="70dp"
             android:textStyle="bold"
+            android:visibility="visible"
             tools:layout_editor_absoluteX="113dp"
             tools:layout_editor_absoluteY="114dp" />
 
@@ -57,7 +59,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="By High-Stakes Studios"
-            android:textSize="24sp" />
+            android:textColor="@color/darkgray"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
         <Button
             android:id="@+id/moveToPage1"
