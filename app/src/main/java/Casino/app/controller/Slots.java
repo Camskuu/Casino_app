@@ -28,6 +28,7 @@ public class Slots extends AppCompatActivity {
     private int losses = 0;
     private int betAmount = 10;
     private int winnings;
+    private int currBet;
     public static final Random RANDOM = new Random();
     public static long randomLong(long lower, long upper){
         return lower + (long) (RANDOM.nextDouble() * (upper-lower));
@@ -77,7 +78,7 @@ public class Slots extends AppCompatActivity {
                 }
 
                 winnings = 0;
-
+                currBet = betAmount;
                 Statistics.chips -= betAmount;
                 chipsNum.setText("Number of chips: " + Statistics.chips);
 
@@ -106,11 +107,11 @@ public class Slots extends AppCompatActivity {
                             if (wheel1.isStopped && wheel2.isStopped && wheel3.isStopped) {
                                 if (wheel1.finalImageIndex == wheel2.finalImageIndex && wheel2.finalImageIndex == wheel3.finalImageIndex) {
                                     winStatus.setText("You win big");
-                                    winnings = betAmount * 5;
+                                    winnings = currBet * 5;
                                     wins++;
                                 } else if (wheel1.finalImageIndex == wheel2.finalImageIndex || wheel2.finalImageIndex == wheel3.finalImageIndex || wheel1.finalImageIndex == wheel3.finalImageIndex) {
                                     winStatus.setText("You win small");
-                                    winnings = betAmount * 2;
+                                    winnings = currBet * 2;
                                     wins++;
                                 } else {
                                     winStatus.setText("You lose");
