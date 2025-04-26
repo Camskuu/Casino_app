@@ -28,7 +28,8 @@ public class Slots extends AppCompatActivity {
     private static int losses = 0;
     private static int chipsLost = 0;
     private static int chipsWon = 0;
-    private static int totalSpins;
+    private static int totalSpins = 0;
+    private static int jackpots = 0;
     private int betAmount = 10;
     private int winnings, currBet;
     public static final Random RANDOM = new Random();
@@ -48,13 +49,15 @@ public class Slots extends AppCompatActivity {
 
         PageMovement.pageMoving(this, R.id.moveToStart, MainActivity.class); //button to move pages
 
-        img1 = findViewById(R.id.img1);
+        img1 = findViewById(R.id.img1); //Wheel assignments
         img2 = findViewById(R.id.img2);
         img3 = findViewById(R.id.img3);
-        spinner = findViewById(R.id.spinButton);
-        winStatus = findViewById(R.id.winStatus);
+
+        winStatus = findViewById(R.id.winStatus);   //TextView assignments
         chipsNum = findViewById(R.id.chipsAmount);
         betAmountView = findViewById(R.id.betAmount);
+
+        spinner = findViewById(R.id.spinButton);    //Button assignments
         increaseBet = findViewById(R.id.increaseBet);
         decreaseBet = findViewById(R.id.decreaseBet);
         maxBet = findViewById(R.id.maxBet);
@@ -122,6 +125,7 @@ public class Slots extends AppCompatActivity {
                                     wins++;
                                     totalSpins++;
                                     chipsWon += winnings;
+                                    jackpots++;
                                 } else if (wheel1.finalImageIndex == wheel2.finalImageIndex || wheel2.finalImageIndex == wheel3.finalImageIndex || wheel1.finalImageIndex == wheel3.finalImageIndex) {
                                     winStatus.setText("You win a small prize!");    // 2 img match
                                     winnings = currBet * 2;
@@ -171,5 +175,8 @@ public class Slots extends AppCompatActivity {
     //@return returns number of total spins
     public static int getTotalSpins(){
         return totalSpins;
+    }
+    public static int getJackpots(){
+        return jackpots;
     }
 }
