@@ -20,6 +20,7 @@ public class Wheel extends Thread{
     public boolean isStopped;
     private Random random = new Random();
 
+    //@param listener for the spinning wheel, duration of the spinning, and delay for start
     public Wheel(WheelListener wheelListener, long frameDuration, long start){
         this.wheelListener = wheelListener;
         this.frameDuration = frameDuration;
@@ -27,6 +28,8 @@ public class Wheel extends Thread{
         currentIndex = 0;
         isStarted = true;
     }
+
+    //randomly selects next img and checks to make sure its not the same as prior
     public void nextImg(){
         int newIndex;
         do {
@@ -36,6 +39,8 @@ public class Wheel extends Thread{
         previousIndex = newIndex;
         currentIndex = newIndex;
     }
+
+    //starts the wheels after delay and cycles image after frameDuration
     public void run(){
         try{
             Thread.sleep(start);
@@ -57,6 +62,8 @@ public class Wheel extends Thread{
         }
         isStopped = true;
     }
+
+    //stops wheel
     public void stopWheel(){
         isStarted = false;
     }

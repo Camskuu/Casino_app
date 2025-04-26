@@ -22,13 +22,12 @@ public class Slots extends AppCompatActivity {
     private TextView winStatus, chipsNum, betAmountView;
     private ImageView img1, img2, img3;
     private Wheel wheel1, wheel2, wheel3;
-    private Button spinner, increaseBet, decreaseBet;
+    private Button spinner, increaseBet, decreaseBet, maxBet;
     private boolean isStarted;
     private int wins = 0;
     private int losses = 0;
     private int betAmount = 10;
-    private int winnings;
-    private int currBet;
+    private int winnings, currBet;
     public static final Random RANDOM = new Random();
     public static long randomLong(long lower, long upper){
         return lower + (long) (RANDOM.nextDouble() * (upper-lower));
@@ -44,7 +43,8 @@ public class Slots extends AppCompatActivity {
             return insets;
         });
 
-        PageMovement.pageMoving(this, R.id.moveToStart, MainActivity.class);
+        PageMovement.pageMoving(this, R.id.moveToStart, MainActivity.class); //button to move pages
+
         img1 = findViewById(R.id.img1);
         img2 = findViewById(R.id.img2);
         img3 = findViewById(R.id.img3);
@@ -54,34 +54,42 @@ public class Slots extends AppCompatActivity {
         betAmountView = findViewById(R.id.betAmount);
         increaseBet = findViewById(R.id.increaseBet);
         decreaseBet = findViewById(R.id.decreaseBet);
+        maxBet = findViewById(R.id.maxBet);
 
         chipsNum.setText("Number of chips: "+ Statistics.chips);
 
-        increaseBet.setOnClickListener(v -> {
+        increaseBet.setOnClickListener(v -> {       //increases the bet by 10
             if (betAmount < Statistics.chips) {
                 betAmount += 10;
                 betAmountView.setText("Current Bet: " + betAmount);
             }
         });
 
-        decreaseBet.setOnClickListener(v -> {
+        decreaseBet.setOnClickListener(v -> {       //decreases the bet by 10
             if (betAmount > 10) {
                 betAmount -= 10;
                 betAmountView.setText("Current Bet: " + betAmount);
             }
         });
-        spinner.setOnClickListener(v -> {
+
+        maxBet.setOnClickListener(v -> {            //sets bet equal to num chips
+            betAmount = Statistics.chips;
+            betAmountView.setText("Current Bet: " + betAmount);
+        });
+
+        spinner.setOnClickListener(v -> {       //spin button on click
             if (!isStarted) {
                 if (Statistics.chips < betAmount) {
-                    winStatus.setText("Not enough chips to bet!");
+                    winStatus.setText("Not enough chips to bet!");  //check for sufficient chips
                     return;
                 }
 
                 winnings = 0;
-                currBet = betAmount;
-                Statistics.chips -= betAmount;
+                currBet = betAmount;        //save current bet amount
+                Statistics.chips -= betAmount;      //update and display new chip amount
                 chipsNum.setText("Number of chips: " + Statistics.chips);
 
+                //start spinning the wheels
                 wheel1 = new Wheel(img -> runOnUiThread(() -> img1.setImageResource(img)), 200, randomLong(0, 200));
                 wheel1.start();
 
@@ -94,36 +102,36 @@ public class Slots extends AppCompatActivity {
                 spinner.setText("Spinning");
                 winStatus.setText("");
                 isStarted = true;
-
+                //stop wheels after delay
                 new Handler().postDelayed(() -> {
 
                     wheel1.stopWheel();
-                    new Handler().postDelayed(() -> wheel2.stopWheel(), 500);
+                    new Handler().postDelayed(() -> wheel2.stopWheel(), 500);   //stagger the wheels stopping
                     new Handler().postDelayed(() -> wheel3.stopWheel(), 1000);
 
                     new Handler().postDelayed(new Runnable() {
                         @Override
-                        public void run() {
+                        public void run() { //check win statuses
                             if (wheel1.isStopped && wheel2.isStopped && wheel3.isStopped) {
                                 if (wheel1.finalImageIndex == wheel2.finalImageIndex && wheel2.finalImageIndex == wheel3.finalImageIndex) {
-                                    winStatus.setText("You win big");
+                                    winStatus.setText("You win the jackpot!");      //all 3 img match
                                     winnings = currBet * 5;
                                     wins++;
                                 } else if (wheel1.finalImageIndex == wheel2.finalImageIndex || wheel2.finalImageIndex == wheel3.finalImageIndex || wheel1.finalImageIndex == wheel3.finalImageIndex) {
-                                    winStatus.setText("You win small");
+                                    winStatus.setText("You win a small prize!");    // 2 img match
                                     winnings = currBet * 2;
                                     wins++;
                                 } else {
-                                    winStatus.setText("You lose");
+                                    winStatus.setText("You lose");      // no img match
                                     losses++;
                                 }
-                                Statistics.chips+=winnings;
+                                Statistics.chips+=winnings;         //update num chips with winnings and display
                                 chipsNum.setText("Number of chips: " + Statistics.chips);
                                 spinner.setText("Start");
                                 isStarted = false;
                             } else {
 
-                                new Handler().postDelayed(this, 50);
+                                new Handler().postDelayed(this, 50);        //if wheels are still spinning, wait and check again 50ms later
                             }
                         }
                     }, 50);
