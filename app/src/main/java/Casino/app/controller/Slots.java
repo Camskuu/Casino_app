@@ -24,8 +24,8 @@ public class Slots extends AppCompatActivity {
     private Wheel wheel1, wheel2, wheel3;
     private Button spinner, increaseBet, decreaseBet, maxBet;
     private boolean isStarted;
-    private int wins = 0;
-    private int losses = 0;
+    private static int wins = 0;
+    private static int losses = 0;
     private int betAmount = 10;
     private int winnings, currBet;
     public static final Random RANDOM = new Random();
@@ -140,11 +140,11 @@ public class Slots extends AppCompatActivity {
         });
     }
     //@return returns number of wins
-    public int getWins(){
+    public static int getWins(){
         return wins;
     }
     //@return returns number of losses
-    public int getLosses(){
+    public static int getLosses(){
         return losses;
     }
 }
