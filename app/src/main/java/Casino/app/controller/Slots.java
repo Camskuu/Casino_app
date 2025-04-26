@@ -26,6 +26,9 @@ public class Slots extends AppCompatActivity {
     private boolean isStarted;
     private static int wins = 0;
     private static int losses = 0;
+    private static int chipsLost = 0;
+    private static int chipsWon = 0;
+    private static int totalSpins;
     private int betAmount = 10;
     private int winnings, currBet;
     public static final Random RANDOM = new Random();
@@ -117,20 +120,25 @@ public class Slots extends AppCompatActivity {
                                     winStatus.setText("You win the jackpot!");      //all 3 img match
                                     winnings = currBet * 5;
                                     wins++;
+                                    totalSpins++;
+                                    chipsWon += winnings;
                                 } else if (wheel1.finalImageIndex == wheel2.finalImageIndex || wheel2.finalImageIndex == wheel3.finalImageIndex || wheel1.finalImageIndex == wheel3.finalImageIndex) {
                                     winStatus.setText("You win a small prize!");    // 2 img match
                                     winnings = currBet * 2;
                                     wins++;
+                                    totalSpins++;
+                                    chipsWon += winnings;
                                 } else {
                                     winStatus.setText("You lose");      // no img match
                                     losses++;
+                                    totalSpins++;
+                                    chipsLost++;
                                 }
                                 Statistics.chips+=winnings;         //update num chips with winnings and display
                                 chipsNum.setText("Number of chips: " + Statistics.chips);
                                 spinner.setText("Start");
                                 isStarted = false;
                             } else {
-
                                 new Handler().postDelayed(this, 50);        //if wheels are still spinning, wait and check again 50ms later
                             }
                         }
@@ -139,12 +147,29 @@ public class Slots extends AppCompatActivity {
             }
         });
     }
+
     //@return returns number of wins
     public static int getWins(){
         return wins;
     }
+
     //@return returns number of losses
     public static int getLosses(){
         return losses;
+    }
+
+    //@return returns number of chips won
+    public static int getChipsWon(){
+        return chipsWon;
+    }
+
+    //@return returns number of chips lost
+    public static int getChipsLost(){
+        return chipsLost;
+    }
+
+    //@return returns number of total spins
+    public static int getTotalSpins(){
+        return totalSpins;
     }
 }
