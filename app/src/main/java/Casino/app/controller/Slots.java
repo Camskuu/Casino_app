@@ -119,6 +119,9 @@ public class Slots extends AppCompatActivity {
                         @Override
                         public void run() { //check win statuses
                             if (wheel1.isStopped && wheel2.isStopped && wheel3.isStopped) {
+
+                                Statistics.addSlotsGamePlayed();
+
                                 if (wheel1.finalImageIndex == wheel2.finalImageIndex && wheel2.finalImageIndex == wheel3.finalImageIndex) {
                                     winStatus.setText("You win the jackpot!");      //all 3 img match
                                     winnings = currBet * 5;
@@ -126,12 +129,16 @@ public class Slots extends AppCompatActivity {
                                     totalSpins++;
                                     chipsWon += winnings;
                                     jackpots++;
+                                    Statistics.addSlotsWin();
+                                    Statistics.addSlotsChipsWon(winnings);
                                 } else if (wheel1.finalImageIndex == wheel2.finalImageIndex || wheel2.finalImageIndex == wheel3.finalImageIndex || wheel1.finalImageIndex == wheel3.finalImageIndex) {
                                     winStatus.setText("You win a small prize!");    // 2 img match
                                     winnings = currBet * 2;
                                     wins++;
                                     totalSpins++;
                                     chipsWon += winnings;
+                                    Statistics.addSlotsWin();
+                                    Statistics.addSlotsChipsWon(winnings);
                                 } else {
                                     winStatus.setText("You lose");      // no img match
                                     losses++;
