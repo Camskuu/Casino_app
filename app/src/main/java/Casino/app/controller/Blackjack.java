@@ -21,11 +21,11 @@ public class Blackjack extends AppCompatActivity {
     private Deck deck;
     private Hand playerHand;
     private Hand dealerHand;
-    private TextView playerText, dealerText, statusText, chipsNum;
+    private TextView playerText, dealerText, statusText, chipsNum, betAmountView;
     private Button hitButton, standButton, newGameButton, homeButton;
     private Button increaseBet, decreaseBet, maxBet;
     private int betAmount = 10;
-    private int winnings, currBet;
+    private int winnings = 0, currBet = 0;
 
     private boolean gameOver = false;
 
@@ -36,6 +36,7 @@ public class Blackjack extends AppCompatActivity {
         playerText = findViewById(R.id.playerHand);
         dealerText = findViewById(R.id.dealerHand);
         statusText = findViewById(R.id.status);
+        betAmountView = findViewById(R.id.betAmount);
         hitButton = findViewById(R.id.hitButton);
         standButton = findViewById(R.id.standButton);
         newGameButton = findViewById(R.id.newGameButton);
@@ -58,13 +59,20 @@ public class Blackjack extends AppCompatActivity {
 
 
     private void addBet(){
-        //todo
+        if (betAmount < Statistics.chips) {
+            betAmount += 10;
+            betAmountView.setText("" + betAmount);
+        }
     }
     private void minusBet(){
-        //todo
+        if (betAmount > 10) {
+            betAmount -= 10;
+            betAmountView.setText("" + betAmount);
+        }
     }
     private void betAll(){
-        //todo
+        betAmount = Statistics.chips;
+        betAmountView.setText("" + betAmount);
     }
 
 
@@ -103,11 +111,16 @@ public class Blackjack extends AppCompatActivity {
         int playerValue = playerHand.getValue();
         int dealerValue = dealerHand.getValue();
         Statistics.addBlackjackGamePlayed();
+        currBet = betAmount;        //save current bet amount
+        Statistics.chips -= betAmount;      //update and display new chip amount
+        chipsNum.setText("Number of chips: " + Statistics.chips);
+
         if (dealerHand.isBust() || playerValue > dealerValue) {
             statusText.setText("You win!");
             Statistics.addBlackjackWin();
-            Statistics.addBlackjackChipsWon(50);
-            Statistics.chips += 50;
+            Statistics.chips += currBet * 2;
+            Statistics.addBlackjackChipsWon(currBet * 2);
+            chipsNum.setText("Number of chips: " + Statistics.chips);
         } else if (dealerValue > playerValue) {
             statusText.setText("Dealer wins!");
         } else {
