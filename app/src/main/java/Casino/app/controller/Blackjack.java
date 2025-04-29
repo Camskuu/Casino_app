@@ -43,6 +43,7 @@ public class Blackjack extends AppCompatActivity {
         homeButton = findViewById(R.id.homeButton);
         increaseBet = findViewById(R.id.increaseBet);
         decreaseBet = findViewById(R.id.decreaseBet);
+        chipsNum = findViewById(R.id.chipsAmount);
         maxBet = findViewById(R.id.maxBet);
         newGameButton.setOnClickListener(v -> startGame());
         hitButton.setOnClickListener(v -> hit());
