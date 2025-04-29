@@ -21,13 +21,12 @@ public class Blackjack extends AppCompatActivity {
     private Deck deck;
     private Hand playerHand;
     private Hand dealerHand;
-    private TextView playerText;
-    private TextView dealerText;
-    private TextView statusText;
-    private Button hitButton;
-    private Button standButton;
-    private Button newGameButton;
-    private Button homeButton;
+    private TextView playerText, dealerText, statusText, chipsNum;
+    private Button hitButton, standButton, newGameButton, homeButton;
+    private Button increaseBet, decreaseBet, maxBet;
+    private int betAmount = 10;
+    private int winnings, currBet;
+
     private boolean gameOver = false;
 
     @Override
@@ -41,12 +40,34 @@ public class Blackjack extends AppCompatActivity {
         standButton = findViewById(R.id.standButton);
         newGameButton = findViewById(R.id.newGameButton);
         homeButton = findViewById(R.id.homeButton);
+        increaseBet = findViewById(R.id.increaseBet);
+        decreaseBet = findViewById(R.id.decreaseBet);
+        maxBet = findViewById(R.id.maxBet);
         newGameButton.setOnClickListener(v -> startGame());
         hitButton.setOnClickListener(v -> hit());
         standButton.setOnClickListener(v -> stand());
+        increaseBet.setOnClickListener(v -> addBet());
+        decreaseBet.setOnClickListener(v -> minusBet());
+        maxBet.setOnClickListener(v -> betAll());
+        chipsNum.setText("Number of chips: "+ Statistics.chips);
+
         PageMovement.pageMoving(this, R.id.homeButton, MainActivity.class);
         startGame();
+
     }
+
+
+    private void addBet(){
+        //todo
+    }
+    private void minusBet(){
+        //todo
+    }
+    private void betAll(){
+        //todo
+    }
+
+
     private void startGame() {
         deck = new Deck();
         playerHand = new Hand();

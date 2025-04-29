@@ -10,19 +10,19 @@
         android:id="@+id/dealerHand"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:lines="10"
+        android:lines="8"
+        android:padding="8dp"
         android:text="Dealer's Hand"
-        android:textSize="18sp"
-        android:padding="8dp" />
+        android:textSize="18sp" />
 
     <TextView
         android:id="@+id/playerHand"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:lines="10"
+        android:lines="8"
+        android:padding="8dp"
         android:text="Player's Hand"
-        android:textSize="18sp"
-        android:padding="8dp" />
+        android:textSize="18sp" />
 
     <TextView
         android:id="@+id/status"
@@ -34,41 +34,98 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="116dp"
+        android:layout_height="wrap_content"
         android:gravity="center"
-        android:orientation="horizontal"
-        android:paddingTop="16dp">
+        android:orientation="horizontal">
 
         <Button
             android:id="@+id/hitButton"
             android:layout_width="100dp"
-            android:layout_height="100dp"
+            android:layout_height="wrap_content"
             android:text="Hit" />
 
         <Button
             android:id="@+id/standButton"
             android:layout_width="100dp"
-            android:layout_height="100dp"
+            android:layout_height="wrap_content"
             android:layout_marginLeft="16dp"
             android:text="Stand" />
 
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/betAmountsLayout"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/frame"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:gravity="center_horizontal"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/betAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal|center_vertical"
+            android:layout_marginRight="10dp"
+            android:text="Current Bet: 10"
+            android:textSize="18sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/increaseBet"
+            android:layout_width="50dp"
+            android:layout_height="30dp"
+            android:layout_marginRight="10sp"
+            android:background="@drawable/squarebutton"
+            android:text="+ Bet"
+            android:textSize="12sp"></androidx.appcompat.widget.AppCompatButton>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/decreaseBet"
+            android:layout_width="50dp"
+            android:layout_height="30dp"
+            android:layout_marginRight="10sp"
+            android:background="@drawable/squarebutton"
+            android:text="- Bet"
+            android:textSize="12sp"></androidx.appcompat.widget.AppCompatButton>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/maxBet"
+            android:layout_width="50dp"
+            android:layout_height="30dp"
+            android:background="@drawable/squarebutton"
+            android:text="MAX"
+            android:textSize="12sp"></androidx.appcompat.widget.AppCompatButton>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/chipsAmount"
+            android:text=""
+            android:textSize="18sp"
+            android:layout_below="@id/spinButton"
+            android:layout_marginTop="10dp"
+            android:layout_centerHorizontal="true">
+        </TextView>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
         android:gravity="center"
         android:orientation="horizontal">
 
         <Button
             android:id="@+id/newGameButton"
-            android:layout_width="175dp"
+            android:layout_width="125dp"
             android:layout_height="50dp"
             android:text="New Game" />
 
         <Button
             android:id="@+id/homeButton"
-            android:layout_width="175dp"
+            android:layout_width="125dp"
             android:layout_height="50dp"
             android:layout_marginLeft="16dp"
             android:text="Home" />
