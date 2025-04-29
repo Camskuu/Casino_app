@@ -73,7 +73,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:id="@+id/winStatus"
-            android:layout_centerHorizontal="true"
             android:layout_gravity="top|center_horizontal"
             android:text=""
             android:textSize="25sp"
@@ -81,37 +80,59 @@
             android:textColor="@color/white"
             android:layout_marginTop="6dp">
         </TextView>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="10dp">
+            <TextView
+                android:id="@+id/betAmountText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal|center_vertical"
+                android:text="Current Bet: "
+                android:textStyle="bold"
+                android:textSize="20sp"
+                android:textColor="@color/white"/>
+            <ImageView
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:src="@drawable/chip"
+                android:layout_marginRight="3dp"/>
+            <TextView
+                android:id="@+id/betAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal|center_vertical"
+                android:layout_marginRight="10dp"
+                android:text="10"
+                android:textSize="20sp"
+                android:textColor="@color/white"/>
+        </LinearLayout>
     </FrameLayout>
 
     <TextView
+        android:id="@+id/chipsAmount"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:id="@+id/chipsAmount"
-        android:text=""
-        android:textSize="18sp"
+        android:text="Temp"
+        android:textSize="20sp"
+        android:textStyle="italic"
         android:layout_below="@id/spinButton"
         android:layout_marginTop="10dp"
         android:layout_centerHorizontal="true">
     </TextView>
 
     <LinearLayout
+        android:id="@+id/betAmountsLayout"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
         android:orientation="horizontal"
         android:layout_below="@id/frame"
         android:layout_marginTop="20dp"
-        android:id="@+id/betAmountsLayout"
         android:gravity="center_vertical">
-
-        <TextView
-            android:id="@+id/betAmount"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal|center_vertical"
-            android:layout_marginRight="10dp"
-            android:text="Current Bet: 10"
-            android:textSize="18sp" />
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/increaseBet"
