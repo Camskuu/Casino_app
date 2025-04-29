@@ -28,9 +28,12 @@ public class Statistics extends AppCompatActivity {
         PageMovement.pageMoving(this, R.id.moveToStart, MainActivity.class);
         TextView statsText = findViewById(R.id.statsText);
         String statsInfo = "Slots Statistics:\n" +
-                "Wins: " + getSlotsWins() + "\n" +
-                "Games Played: " + getSlotsGamesPlayed() + "\n" +
-                "Chips Won: " + getSlotsChipsWon() + "\n\n" +
+                "Games Played: " + Slots.getTotalSpins() + "\n" +
+                "Wins: " + Slots.getWins() + "\n" +
+                "Loses: " + Slots.getLosses() + "\n" +
+                "Jackpots: " + Slots.getJackpots() + "\n" +
+                "Chips Won: " + Slots.getChipsWon() + "\n" +
+                "Chips Lost: " + Slots.getChipsLost() + "\n\n" +
                 "Blackjack Statistics:\n" +
                 "Wins: " + getBlackjackWins() + "\n" +
                 "Games Played: " + getBlackjackGamesPlayed() + "\n" +
@@ -45,11 +48,5 @@ public class Statistics extends AppCompatActivity {
     public static int getBlackjackWins() { return blackjackWins; }
     public static int getBlackjackGamesPlayed() { return blackjackGamesPlayed; }
     public static int getBlackjackChipsWon() { return blackjackChipsWon; }
-    //Slots Stats
-    public static void addSlotsWin() { slotsWins++; }
-    public static void addSlotsGamePlayed() { slotsGamesPlayed++; }
-    public static void addSlotsChipsWon(int amount) { slotsChipsWon += amount; }
-    public static int getSlotsWins() { return slotsWins; }
-    public static int getSlotsGamesPlayed() { return slotsGamesPlayed; }
-    public static int getSlotsChipsWon() { return slotsChipsWon; }
+
 }

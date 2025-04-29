@@ -120,8 +120,6 @@ public class Slots extends AppCompatActivity {
                         public void run() { //check win statuses
                             if (wheel1.isStopped && wheel2.isStopped && wheel3.isStopped) {
 
-                                Statistics.addSlotsGamePlayed();
-
                                 if (wheel1.finalImageIndex == wheel2.finalImageIndex && wheel2.finalImageIndex == wheel3.finalImageIndex) {
                                     winnings = currBet * 5;     //all 3 img match
                                     winStatus.setText("You won " + winnings + " chips!");
@@ -129,21 +127,17 @@ public class Slots extends AppCompatActivity {
                                     totalSpins++;
                                     chipsWon += winnings;
                                     jackpots++;
-                                    Statistics.addSlotsWin();
-                                    Statistics.addSlotsChipsWon(winnings);
                                 } else if (wheel1.finalImageIndex == wheel2.finalImageIndex || wheel2.finalImageIndex == wheel3.finalImageIndex || wheel1.finalImageIndex == wheel3.finalImageIndex) {
                                     winnings = currBet * 2;     // 2 img match
                                     winStatus.setText("You won " + winnings + " chips!");
                                     wins++;
                                     totalSpins++;
                                     chipsWon += winnings;
-                                    Statistics.addSlotsWin();
-                                    Statistics.addSlotsChipsWon(winnings);
                                 } else {
                                     winStatus.setText("You lose");      // no img match
                                     losses++;
                                     totalSpins++;
-                                    chipsLost++;
+                                    chipsLost += currBet;
                                 }
                                 Statistics.chips+=winnings;         //update num chips with winnings and display
                                 chipsNum.setText("Number of chips: " + Statistics.chips);
