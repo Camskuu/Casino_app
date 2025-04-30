@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:anroid="http://schemas.android.com/apk/res-auto"
-    xmlns:app="http://schemas.android.com/tools"
     android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#038A0D"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -12,7 +12,9 @@
         android:id="@+id/dealerText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Dealer's Hand" />
+        android:text="Dealer's Hand"
+        android:textColor="@color/black"
+        android:textStyle="bold" />
 
     <LinearLayout
         android:id="@+id/dealerHand"
@@ -26,7 +28,9 @@
         android:id="@+id/playerText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Player's Hand" />
+        android:text="Player's Hand"
+        android:textColor="@color/black"
+        android:textStyle="bold" />
 
     <LinearLayout
         android:id="@+id/playerHand"
@@ -43,6 +47,7 @@
         android:padding="8dp"
         android:text="Status"
         android:textAlignment="center"
+        android:textColor="@color/black"
         android:textSize="16sp"
         android:textStyle="bold" />
 
@@ -83,7 +88,10 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal|center_vertical"
             android:layout_marginRight="10dp"
-            android:text="Current Bet: 10"></TextView>
+            android:text="Current Bet: 10"
+            android:textColor="@color/black"
+            android:textStyle="bold" />
+
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/increaseBet"
             android:layout_width="50dp"
@@ -91,7 +99,7 @@
             android:layout_marginRight="10sp"
             android:background="@drawable/squarebutton"
             android:text="+ Bet"
-            android:textSize="12sp"></androidx.appcompat.widget.AppCompatButton>
+            android:textSize="12sp" />
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/decreaseBet"
@@ -100,7 +108,7 @@
             android:layout_marginRight="10sp"
             android:background="@drawable/squarebutton"
             android:text="- Bet"
-            android:textSize="12sp"></androidx.appcompat.widget.AppCompatButton>
+            android:textSize="12sp" />
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/maxBet"
@@ -108,7 +116,7 @@
             android:layout_height="30dp"
             android:background="@drawable/squarebutton"
             android:text="MAX"
-            android:textSize="12sp"></androidx.appcompat.widget.AppCompatButton>
+            android:textSize="12sp" />
 
     </LinearLayout>
 
@@ -122,8 +130,9 @@
         android:layout_marginTop="10dp"
         android:text=""
         android:textAlignment="center"
+        android:textColor="@color/black"
         android:textSize="18sp"
-        android:textStyle="bold"></TextView>
+        android:textStyle="italic" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -147,9 +156,9 @@
             android:layout_height="50dp"
             android:layout_marginLeft="16dp"
             android:backgroundTint="@color/darkgray"
-            anroid:icon="@android:drawable/ic_media_play"
             android:iconTint="#FFEB3B"
-            android:text="Home" />
+            android:text="Home"
+            anroid:icon="@android:drawable/ic_media_play" />
     </LinearLayout>
 
 </LinearLayout>
