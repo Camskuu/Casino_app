@@ -2,7 +2,7 @@ package Casino.app.model.blackjack;
 
 public class Card {
     public enum Suit {
-        HEARTS, DIAMONDS, CLUBS, SPADES
+        hearts, diamonds, clubs, spades
     }
 
     private Suit suit;
@@ -22,7 +22,8 @@ public class Card {
     }
 
     public String toString() {
-        String[] values = {"A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"};
-        return values[value - 1] + " of " + suit.toString();
+        String[] values = {"a", "2", "3", "4", "5", "6", "7", "8", "9", "10", "j", "q", "k"};
+        //return values[value - 1] + "" + suit.toString();
+        return suit.toString() + "" + values[value - 1];
     }
 }

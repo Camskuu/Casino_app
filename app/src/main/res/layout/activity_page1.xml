@@ -9,22 +9,32 @@
     android:padding="16dp">
 
     <TextView
+        android:id="@+id/dealerText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Dealer's Hand" />
+
+    <LinearLayout
         android:id="@+id/dealerHand"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:lines="8"
-        android:padding="8dp"
-        android:text="Dealer's Hand"
-        android:textSize="18sp" />
+        android:orientation="horizontal">
+
+    </LinearLayout>
 
     <TextView
+        android:id="@+id/playerText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Player's Hand" />
+
+    <LinearLayout
         android:id="@+id/playerHand"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:lines="8"
-        android:padding="8dp"
-        android:text="Player's Hand"
-        android:textSize="18sp" />
+        android:orientation="horizontal">
+
+    </LinearLayout>
 
     <TextView
         android:id="@+id/status"
@@ -74,7 +84,6 @@
             android:layout_gravity="center_horizontal|center_vertical"
             android:layout_marginRight="10dp"
             android:text="Current Bet: 10"
-            anroid:icon=
             android:textSize="18sp"
             android:textStyle="bold" />
 

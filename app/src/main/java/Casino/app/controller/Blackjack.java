@@ -21,6 +21,7 @@ public class Blackjack extends AppCompatActivity {
     private Deck deck;
     private Hand playerHand;
     private Hand dealerHand;
+    private LinearLayout imgPlayerHand, imgDealerHand;
     private TextView playerText, dealerText, statusText, chipsNum, betAmountView;
     private Button hitButton, standButton, newGameButton, homeButton;
     private Button increaseBet, decreaseBet, maxBet;
@@ -33,8 +34,11 @@ public class Blackjack extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_page1);
-        playerText = findViewById(R.id.playerHand);
-        dealerText = findViewById(R.id.dealerHand);
+        //playerText = findViewById(R.id.playerHand);
+        //dealerText = findViewById(R.id.dealerHand);
+        imgPlayerHand = findViewById(R.id.playerHand);
+        imgDealerHand = findViewById(R.id.dealerHand);
+
         statusText = findViewById(R.id.status);
         betAmountView = findViewById(R.id.betAmount);
         hitButton = findViewById(R.id.hitButton);
@@ -46,8 +50,8 @@ public class Blackjack extends AppCompatActivity {
         chipsNum = findViewById(R.id.chipsAmount);
         maxBet = findViewById(R.id.maxBet);
         newGameButton.setOnClickListener(v -> startGame());
-        hitButton.setOnClickListener(v -> hit());
-        standButton.setOnClickListener(v -> stand());
+        hitButton.setOnClickListener(v -> hit(imgPlayerHand, imgDealerHand));
+        standButton.setOnClickListener(v -> stand(imgPlayerHand, imgDealerHand));
         increaseBet.setOnClickListener(v -> addBet());
         decreaseBet.setOnClickListener(v -> minusBet());
         maxBet.setOnClickListener(v -> betAll());
@@ -87,14 +91,14 @@ public class Blackjack extends AppCompatActivity {
         playerHand.addCard(deck.drawCard());
         dealerHand.addCard(deck.drawCard());
 
-        updateUI(false);
+        updateUI(false, imgPlayerHand, imgDealerHand);
         statusText.setText("Your move!");
     }
-    private void hit() {
+    private void hit(LinearLayout imgPlayerHand, LinearLayout imgDealerHand) {
         if (gameOver) return;
 
         playerHand.addCard(deck.drawCard());
-        updateUI(false);
+        updateUI(false, imgPlayerHand, imgDealerHand);
 
         if (playerHand.isBust()) {
             statusText.setText("You busted! Dealer wins.");
@@ -102,13 +106,13 @@ public class Blackjack extends AppCompatActivity {
             gameOver = true;
         }
     }
-    private void stand() {
+    private void stand(LinearLayout imgPlayerHand, LinearLayout imgDealerHand) {
         if (gameOver) return;
 
         while (dealerHand.getValue() < 17) {
             dealerHand.addCard(deck.drawCard());
         }
-        updateUI(true);
+        updateUI(true, imgPlayerHand, imgDealerHand);
         int playerValue = playerHand.getValue();
         int dealerValue = dealerHand.getValue();
         Statistics.addBlackjackGamePlayed();
@@ -129,8 +133,11 @@ public class Blackjack extends AppCompatActivity {
         }
         gameOver = true;
     }
-    private void updateUI(boolean showDealerFull) {
-        playerText.setText("Player:\n " + playerHand.displayHand(true));
-        dealerText.setText("Dealer:\n " + dealerHand.displayHand(showDealerFull));
+    private void updateUI(boolean showDealerFull, LinearLayout imgPlayerHand, LinearLayout imgDealerHand) {
+        //playerText.setText("Player:\n " + playerHand.displayHand(true));
+        //dealerText.setText("Dealer:\n " + dealerHand.displayHand(showDealerFull));
+        playerHand.displayHand(this, true, imgPlayerHand);
+        dealerHand.displayHand(this, showDealerFull, imgDealerHand);
+
     }
 }
