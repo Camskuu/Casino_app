@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:anroid="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/tools"
     android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -28,9 +30,11 @@
         android:id="@+id/status"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:padding="8dp"
         android:text="Status"
+        android:textAlignment="center"
         android:textSize="16sp"
-        android:padding="8dp" />
+        android:textStyle="bold" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -70,7 +74,9 @@
             android:layout_gravity="center_horizontal|center_vertical"
             android:layout_marginRight="10dp"
             android:text="Current Bet: 10"
-            android:textSize="18sp" />
+            anroid:icon=
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/increaseBet"
@@ -97,18 +103,21 @@
             android:background="@drawable/squarebutton"
             android:text="MAX"
             android:textSize="12sp"></androidx.appcompat.widget.AppCompatButton>
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:id="@+id/chipsAmount"
-            android:text=""
-            android:textSize="18sp"
-            android:layout_below="@id/spinButton"
-            android:layout_marginTop="10dp"
-            android:layout_centerHorizontal="true">
-        </TextView>
 
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/chipsAmount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/spinButton"
+        android:layout_centerHorizontal="true"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="10dp"
+        android:text=""
+        android:textAlignment="center"
+        android:textSize="18sp"
+        android:textStyle="bold"></TextView>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -121,6 +130,9 @@
             android:id="@+id/newGameButton"
             android:layout_width="125dp"
             android:layout_height="50dp"
+            android:backgroundTint="@color/darkgray"
+            android:icon="@android:drawable/ic_media_play"
+            android:iconTint="#FFEB3B"
             android:text="New Game" />
 
         <Button
@@ -128,6 +140,9 @@
             android:layout_width="125dp"
             android:layout_height="50dp"
             android:layout_marginLeft="16dp"
+            android:backgroundTint="@color/darkgray"
+            anroid:icon="@android:drawable/ic_media_play"
+            android:iconTint="#FFEB3B"
             android:text="Home" />
     </LinearLayout>
 
