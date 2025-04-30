@@ -47,7 +47,7 @@
 
         <Button
             android:id="@+id/buyChipsButton"
-            android:layout_width="wrap_content"
+            android:layout_width="150dp"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:layout_marginTop="20dp"
@@ -55,11 +55,20 @@
             android:text="Buy 1000 chips" />
 
         <Button
-            android:id="@+id/moveToStart"
-            android:layout_width="wrap_content"
+            android:id="@+id/resetStatsButton"
+            android:layout_width="150dp"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_marginTop="70dp"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="@color/darkgray"
+            android:text="Reset stats" />
+
+        <Button
+            android:id="@+id/moveToStart"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="30dp"
             android:text="Back to start"
             android:backgroundTint="@color/darkgray"
             app:icon="@android:drawable/ic_media_play"

@@ -158,28 +158,40 @@ public class Slots extends AppCompatActivity {
         return wins;
     }
 
+    public static void setWins(int wins) {Slots.wins = wins;}
+
     //@return returns number of losses
     public static int getLosses(){
         return losses;
     }
+
+    public static void setLosses(int losses){Slots.losses = losses;}
 
     //@return returns number of chips won
     public static int getChipsWon(){
         return chipsWon;
     }
 
+    public static void setChipsWon(int chipsWon){Slots.chipsWon = chipsWon;}
+
     //@return returns number of chips lost
     public static int getChipsLost(){
         return chipsLost;
     }
+
+    public static void setChipsLost(int chipsLost){Slots.chipsLost = chipsLost;}
 
     //@return returns number of total spins
     public static int getTotalSpins(){
         return totalSpins;
     }
 
+    public static void setTotalSpins(int totalSpins) {Slots.totalSpins = totalSpins;}
+
     //returns number of jackpots
     public static int getJackpots(){
         return jackpots;
     }
+
+    public static void setJackpots(int jackpots){Slots.jackpots = jackpots;}
 }

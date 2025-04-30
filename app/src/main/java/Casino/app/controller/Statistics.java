@@ -17,7 +17,7 @@ public class Statistics extends AppCompatActivity {
     private static int chipsBought = 0;
     private static String statsInfo = "";
     private static TextView statsText;
-    private static Button buyChipsButton;
+    private static Button buyChipsButton , resetStatsButton;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -31,8 +31,33 @@ public class Statistics extends AppCompatActivity {
         PageMovement.pageMoving(this, R.id.moveToStart, MainActivity.class);
         statsText = findViewById(R.id.statsText);
         buyChipsButton = findViewById(R.id.buyChipsButton);
+        resetStatsButton = findViewById(R.id.resetStatsButton);
 
         updateStats();
+
+        resetStatsButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+
+                chips = 1000;
+
+                Slots.setTotalSpins(0);
+                Slots.setWins(0);
+                Slots.setLosses(0);
+                Slots.setJackpots(0);
+                Slots.setChipsWon(0);
+                Slots.setChipsLost(0);
+
+                blackjackWins = 0;
+                blackjackGamesPlayed = 0;
+                blackjackChipsWon = 0;
+
+                chipsBought = 0;
+
+                updateStats();
+            }
+        });
 
         buyChipsButton.setOnClickListener(new View.OnClickListener() {
             @Override
