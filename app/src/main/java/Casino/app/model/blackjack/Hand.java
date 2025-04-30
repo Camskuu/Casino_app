@@ -84,7 +84,8 @@ public class Hand{
             } else {
                 imageView.setImageResource(imgID);
             }
-            addImg(layout, imageView, 200, 600);
+            //change the two numbers to change card size
+            addImg(layout, imageView, 150, 600);
         }
     }
 
