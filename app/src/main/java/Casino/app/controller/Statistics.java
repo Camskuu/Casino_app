@@ -1,5 +1,7 @@
 package Casino.app.controller;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -10,11 +12,12 @@ import Casino.app.R;
 public class Statistics extends AppCompatActivity {
     public static int chips = 1000;
     private static int blackjackWins = 0;
-    private static int slotsWins = 0;
     private static int blackjackGamesPlayed = 0;
-    private static int slotsGamesPlayed = 0;
     private static int blackjackChipsWon = 0;
-    private static int slotsChipsWon = 0;
+    private static int chipsBought = 0;
+    private static String statsInfo = "";
+    private static TextView statsText;
+    private static Button buyChipsButton;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -26,21 +29,44 @@ public class Statistics extends AppCompatActivity {
             return insets;
         });
         PageMovement.pageMoving(this, R.id.moveToStart, MainActivity.class);
-        TextView statsText = findViewById(R.id.statsText);
-        String statsInfo = "Slots Statistics:\n" +
-                "Games Played: " + Slots.getTotalSpins() + "\n" +
-                "Wins: " + Slots.getWins() + "\n" +
-                "Loses: " + Slots.getLosses() + "\n" +
-                "Jackpots: " + Slots.getJackpots() + "\n" +
-                "Chips Won: " + Slots.getChipsWon() + "\n" +
-                "Chips Lost: " + Slots.getChipsLost() + "\n\n" +
-                "Blackjack Statistics:\n" +
-                "Wins: " + getBlackjackWins() + "\n" +
-                "Games Played: " + getBlackjackGamesPlayed() + "\n" +
-                "Chips Won: " + getBlackjackChipsWon() + "\n\n" +
-                "Current Chips: " + chips;
+        statsText = findViewById(R.id.statsText);
+        buyChipsButton = findViewById(R.id.buyChipsButton);
+
+        updateStats();
+
+        buyChipsButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                chips += 1000;
+                chipsBought += 1000;
+                updateStats();
+            }
+        });
+
+
+    }
+    //Update stats
+    private static void updateStats() {
+        statsInfo =
+                "Slots Statistics:\n" +
+                        "---------------------------\n" +
+                        "Games Played: " + Slots.getTotalSpins() + "\n" +
+                        "Wins: " + Slots.getWins() + "\n" +
+                        "Loses: " + Slots.getLosses() + "\n" +
+                        "Jackpots: " + Slots.getJackpots() + "\n" +
+                        "Chips Won: " + Slots.getChipsWon() + "\n" +
+                        "Chips Lost: " + Slots.getChipsLost() + "\n\n" +
+                        "Blackjack Statistics:\n" +
+                        "---------------------------\n" +
+                        "Games Played: " + getBlackjackGamesPlayed() + "\n" +
+                        "Wins: " + getBlackjackWins() + "\n" +
+                        "Chips Won: " + getBlackjackChipsWon() + "\n" +
+                        "Chips Lost: " + "place holder" + "\n\n" +
+                        "Chips bought: " + getChipsBought() + "\n\n" +
+                        "Current Chips: " + chips;
         statsText.setText(statsInfo);
     }
+
     //Blackjack Stats
     public static void addBlackjackWin() { blackjackWins++; }
     public static void addBlackjackGamePlayed() { blackjackGamesPlayed++; }
@@ -48,5 +74,8 @@ public class Statistics extends AppCompatActivity {
     public static int getBlackjackWins() { return blackjackWins; }
     public static int getBlackjackGamesPlayed() { return blackjackGamesPlayed; }
     public static int getBlackjackChipsWon() { return blackjackChipsWon; }
-
+    public static int getChipsBought(){ return chipsBought; }
+    public static void setChipsBought(int chipsBought) {
+        Statistics.chipsBought = chipsBought;
+    }
 }

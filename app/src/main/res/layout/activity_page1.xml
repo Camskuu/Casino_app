@@ -83,10 +83,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal|center_vertical"
             android:layout_marginRight="10dp"
-            android:text="Current Bet: 10"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
+            android:text="Current Bet: 10"></TextView>
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/increaseBet"
             android:layout_width="50dp"

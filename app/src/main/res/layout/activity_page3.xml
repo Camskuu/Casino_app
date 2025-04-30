@@ -43,15 +43,25 @@
             android:layout_gravity="center"
             android:text="Loading..."
             android:textColor="@color/black"
-            android:textSize="18sp" />
+            android:textSize="23dp" />
+
+        <Button
+            android:id="@+id/buyChipsButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="@color/darkgray"
+            android:text="Buy 1000 chips" />
 
         <Button
             android:id="@+id/moveToStart"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_marginTop="400dp"
+            android:layout_marginTop="70dp"
             android:text="Back to start"
+            android:backgroundTint="@color/darkgray"
             app:icon="@android:drawable/ic_media_play"
             app:iconTint="#FFEB3B" />
     </LinearLayout>
