@@ -88,6 +88,15 @@
             android:text="Statistics"
             app:icon="@android:drawable/ic_media_play"
             app:iconTint="#FFEB3B" />
+        <Button
+            android:id="@+id/movetoPage4"
+            android:layout_width="135dp"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/darkgray"
+            android:text="Roulette"
+            app:icon="@android:drawable/ic_media_play"
+            app:iconTint="#FFEB3B" />
+
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
