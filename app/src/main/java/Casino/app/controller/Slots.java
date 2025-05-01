@@ -90,13 +90,13 @@ public class Slots extends AppCompatActivity {
                 chipsNum.setText("Number of chips: " + Statistics.chips);
 
                 //start spinning the wheels
-                wheel1 = new Wheel(img -> runOnUiThread(() -> img1.setImageResource(img)), 200, randomLong(0, 200));
+                wheel1 = new Wheel(img -> runOnUiThread(() -> img1.setImageResource(img)), 125, randomLong(0, 200));
                 wheel1.start();
 
-                wheel2 = new Wheel(img -> runOnUiThread(() -> img2.setImageResource(img)), 200, randomLong(0, 200));
+                wheel2 = new Wheel(img -> runOnUiThread(() -> img2.setImageResource(img)), 125, randomLong(0, 200));
                 wheel2.start();
 
-                wheel3 = new Wheel(img -> runOnUiThread(() -> img3.setImageResource(img)), 200, randomLong(0, 200));
+                wheel3 = new Wheel(img -> runOnUiThread(() -> img3.setImageResource(img)), 125, randomLong(0, 200));
                 wheel3.start();
 
                 spinner.setText("Spinning");
