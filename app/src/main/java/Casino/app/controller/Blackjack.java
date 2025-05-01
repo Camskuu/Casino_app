@@ -66,18 +66,18 @@ public class Blackjack extends AppCompatActivity {
     private void addBet(){
         if (betAmount < Statistics.chips) {
             betAmount += 10;
-            betAmountView.setText("" + betAmount);
+            betAmountView.setText("Current Bet: " + betAmount);
         }
     }
     private void minusBet(){
         if (betAmount > 10) {
             betAmount -= 10;
-            betAmountView.setText("" + betAmount);
+            betAmountView.setText("Current Bet: " + betAmount);
         }
     }
     private void betAll(){
         betAmount = Statistics.chips;
-        betAmountView.setText("" + betAmount);
+        betAmountView.setText("Current Bet: " + betAmount);
     }
 
 

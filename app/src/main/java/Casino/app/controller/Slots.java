@@ -16,7 +16,6 @@ import java.util.Random;
 
 import Casino.app.R;
 import Casino.app.model.slots.Wheel;
-import Casino.app.controller.Statistics;
 
 public class Slots extends AppCompatActivity {
     private TextView winStatus, chipsNum, betAmountView;
@@ -24,12 +23,7 @@ public class Slots extends AppCompatActivity {
     private Wheel wheel1, wheel2, wheel3;
     private Button spinner, increaseBet, decreaseBet, maxBet;
     private boolean isStarted;
-    private static int wins = 0;
-    private static int losses = 0;
-    private static int chipsLost = 0;
-    private static int chipsWon = 0;
-    private static int totalSpins = 0;
-    private static int jackpots = 0;
+    private static int wins = 0, losses = 0, chipsLost = 0, chipsWon = 0, totalSpins = 0, jackpots = 0;
     private int betAmount = 10;
     private int winnings, currBet;
     public static final Random RANDOM = new Random();
