@@ -91,6 +91,10 @@ public class Blackjack extends AppCompatActivity {
         playerHand.addCard(deck.drawCard());
         dealerHand.addCard(deck.drawCard());
 
+        currBet = betAmount;        //save current bet amount
+        Statistics.chips -= betAmount;      //update and display new chip amount
+        chipsNum.setText("Number of chips: " + Statistics.chips);
+
         updateUI(false, imgPlayerHand, imgDealerHand);
         statusText.setText("Your move!");
     }
@@ -116,9 +120,7 @@ public class Blackjack extends AppCompatActivity {
         int playerValue = playerHand.getValue();
         int dealerValue = dealerHand.getValue();
         Statistics.addBlackjackGamePlayed();
-        currBet = betAmount;        //save current bet amount
-        Statistics.chips -= betAmount;      //update and display new chip amount
-        chipsNum.setText("Number of chips: " + Statistics.chips);
+
 
         if (dealerHand.isBust() || playerValue > dealerValue) {
             statusText.setText("You win!");
