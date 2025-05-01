@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:anroid="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -146,8 +146,8 @@
             android:layout_width="125dp"
             android:layout_height="50dp"
             android:backgroundTint="@color/darkgray"
-            android:icon="@android:drawable/ic_media_play"
-            android:iconTint="#FFEB3B"
+            app:icon="@android:drawable/ic_media_play"
+            app:iconTint="#FFEB3B"
             android:text="New Game" />
 
         <Button
@@ -156,9 +156,9 @@
             android:layout_height="50dp"
             android:layout_marginLeft="16dp"
             android:backgroundTint="@color/darkgray"
-            android:iconTint="#FFEB3B"
+            app:iconTint="#FFEB3B"
             android:text="Home"
-            anroid:icon="@android:drawable/ic_media_play" />
+            app:icon="@android:drawable/ic_media_play" />
     </LinearLayout>
 
 </LinearLayout>
