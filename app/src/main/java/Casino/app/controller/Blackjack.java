@@ -136,8 +136,6 @@ public class Blackjack extends AppCompatActivity {
         gameOver = true;
     }
     private void updateUI(boolean showDealerFull, LinearLayout imgPlayerHand, LinearLayout imgDealerHand) {
-        //playerText.setText("Player:\n " + playerHand.displayHand(true));
-        //dealerText.setText("Dealer:\n " + dealerHand.displayHand(showDealerFull));
         playerHand.displayHand(this, true, imgPlayerHand);
         dealerHand.displayHand(this, showDealerFull, imgDealerHand);
 
