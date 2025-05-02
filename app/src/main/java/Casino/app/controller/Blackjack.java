@@ -9,6 +9,7 @@ import Casino.app.model.blackjack.Deck;
 import Casino.app.model.blackjack.Hand;
 
 
+import android.view.View;
 import android.widget.*;
 
 public class Blackjack extends AppCompatActivity {
@@ -17,6 +18,7 @@ public class Blackjack extends AppCompatActivity {
     private Hand playerHand;
     private Hand dealerHand;
     private LinearLayout imgPlayerHand, imgDealerHand;
+    private ImageView chipsImage;
     private TextView playerText, dealerText, statusText, chipsNum, betAmountView;
     private Button hitButton, standButton, newGameButton, homeButton;
     private Button increaseBet, decreaseBet, maxBet, setBetButton;
@@ -33,7 +35,7 @@ public class Blackjack extends AppCompatActivity {
         dealerText = findViewById(R.id.dealerText);
         imgPlayerHand = findViewById(R.id.playerHand);
         imgDealerHand = findViewById(R.id.dealerHand);
-
+        chipsImage = findViewById(R.id.chipsImage);
         statusText = findViewById(R.id.status);
         betAmountView = findViewById(R.id.betAmount);
         hitButton = findViewById(R.id.hitButton);
@@ -54,10 +56,15 @@ public class Blackjack extends AppCompatActivity {
         setBetButton.setOnClickListener(v -> setBet());
         chipsNum.setText("Number of chips: "+ Statistics.chips);
         PageMovement.pageMoving(this, R.id.homeButton, MainActivity.class);
+        hitButton.setVisibility(View.GONE);
+        standButton.setVisibility(View.GONE);
         //newGameButton.setOnClickListener(v -> startGame());
         newGameButton.setOnClickListener(v -> {
             imgPlayerHand.removeAllViews();
             imgDealerHand.removeAllViews();
+            hitButton.setVisibility(View.GONE);
+            standButton.setVisibility(View.GONE);
+            chipsImage.setVisibility(View.VISIBLE);
             playerText.setText(" ");
             dealerText.setText(" ");
             setBet = false;
@@ -100,6 +107,9 @@ public class Blackjack extends AppCompatActivity {
             currBet = betAmount;
             Statistics.chips -= betAmount;
             chipsNum.setText("Number of chips: " + Statistics.chips);
+            chipsImage.setVisibility(View.GONE);
+            hitButton.setVisibility(View.VISIBLE);
+            standButton.setVisibility(View.VISIBLE);
             startGame();
         } else {
             statusText.setText("Invalid bet amount.");
@@ -130,11 +140,9 @@ public class Blackjack extends AppCompatActivity {
     private void hit(LinearLayout imgPlayerHand, LinearLayout imgDealerHand) {
         if (gameOver) return;
         if(!setBet) return;
-        updateTxt(false);
-
         playerHand.addCard(deck.drawCard());
         updateUI(false, imgPlayerHand, imgDealerHand);
-
+        updateTxt(false);
         if (playerHand.isBust()) {
             statusText.setText("You busted! Dealer wins.");
             Statistics.addBlackjackGamePlayed();
@@ -145,7 +153,7 @@ public class Blackjack extends AppCompatActivity {
     private void stand(LinearLayout imgPlayerHand, LinearLayout imgDealerHand) {
         if (gameOver) return;
         if (!setBet) return;
-        updateTxt(true);
+
 
         while (dealerHand.getValue() < 17) {
             dealerHand.addCard(deck.drawCard());
@@ -154,6 +162,7 @@ public class Blackjack extends AppCompatActivity {
         int playerValue = playerHand.getValue();
         int dealerValue = dealerHand.getValue();
         Statistics.addBlackjackGamePlayed();
+        updateTxt(true);
 
         if (dealerHand.isBust() || playerValue > dealerValue) {
             statusText.setText("You win!");
@@ -173,11 +182,16 @@ public class Blackjack extends AppCompatActivity {
     }
     private void updateTxt(boolean showDealerFull) {
         int playerValue = playerHand.getValue();
-        int dealerValue = showDealerFull ? dealerHand.getValue() : dealerHand.getValue();
+        int dealerValue = showDealerFull ? dealerHand.getValue() : dealerHand.getVisibleValue();
 
         playerText.setText("Player's Score = " + playerValue);
-        dealerText.setText("Dealer's Score = " + (showDealerFull ? dealerValue : "? + " + dealerValue));
+        if (showDealerFull) {
+            dealerText.setText("Dealer's Score = " + dealerValue);
+        } else {
+            dealerText.setText("Dealer's Score = ? + " + dealerValue);
+        }
     }
+
     private void updateUI(boolean showDealerFull, LinearLayout imgPlayerHand, LinearLayout imgDealerHand) {
         playerHand.displayHand(this, true, imgPlayerHand);
         dealerHand.displayHand(this, showDealerFull, imgDealerHand);

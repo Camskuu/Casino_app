@@ -44,7 +44,7 @@
             android:shadowDy="7"
             android:shadowRadius="5"
             android:singleLine="false"
-            android:text="Casino App"
+            android:text="Rowdy Riches"
             android:textAllCaps="false"
             android:textColor="@color/Yellow"
             android:textSize="70dp"

@@ -43,6 +43,28 @@ public class Hand{
 
         return value;
     }
+    public int getVisibleValue() {
+        int value = 0;
+        int aceCount = 0;
+
+        for (int i = 1; i < cards.size(); i++) {
+            int cardValue = cards.get(i).getValue();
+            if (cardValue > 10) {
+                cardValue = 10; // Face cards
+            } else if (cardValue == 1) {
+                aceCount++;
+                cardValue = 11;
+            }
+            value += cardValue;
+        }
+
+        while (value > 21 && aceCount > 0) {
+            value -= 10;
+            aceCount--;
+        }
+
+        return value;
+    }
     public void displayHand(Context context, boolean showAll, LinearLayout layout) {
         layout.removeAllViews();  //clear previous cards
         for (int i = 0; i < cards.size(); i++) {

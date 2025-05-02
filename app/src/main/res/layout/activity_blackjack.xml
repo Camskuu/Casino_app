@@ -4,7 +4,7 @@
     android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#038A0D"
+    android:background="#DD03800E"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -12,8 +12,8 @@
         android:id="@+id/dealerText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Dealer's Hand"
         android:textColor="@color/black"
+        android:textSize="16sp"
         android:textStyle="bold" />
 
     <LinearLayout
@@ -28,8 +28,8 @@
         android:id="@+id/playerText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Player's Hand"
         android:textColor="@color/black"
+        android:textSize="16sp"
         android:textStyle="bold" />
 
     <LinearLayout
@@ -48,7 +48,7 @@
         android:text="Status"
         android:textAlignment="center"
         android:textColor="@color/black"
-        android:textSize="16sp"
+        android:textSize="20sp"
         android:textStyle="bold" />
 
     <LinearLayout
@@ -92,44 +92,53 @@
             android:layout_marginRight="10dp"
             android:text="Current Bet: 0"
             android:textColor="@color/black"
+            android:textSize="16sp"
             android:textStyle="bold" />
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/increaseBet"
-            android:layout_width="50dp"
-            android:layout_height="30dp"
+            android:layout_width="60dp"
+            android:layout_height="40dp"
             android:layout_marginRight="10sp"
             android:background="@drawable/squarebutton"
             android:text="+ Bet"
-            android:textSize="12sp" />
+            android:textAlignment="center"
+            android:textColor="#EBE60E0E"
+            android:textSize="14sp" />
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/decreaseBet"
-            android:layout_width="50dp"
-            android:layout_height="30dp"
+            android:layout_width="60dp"
+            android:layout_height="40dp"
             android:layout_marginRight="10sp"
             android:background="@drawable/squarebutton"
             android:text="- Bet"
-            android:textSize="12sp" />
+            android:textAlignment="center"
+            android:textColor="#3F51B5"
+            android:textSize="14sp" />
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/maxBet"
-            android:layout_width="50dp"
-            android:layout_height="30dp"
+            android:layout_width="60sp"
+            android:layout_height="40sp"
             android:layout_marginRight="10sp"
             android:background="@drawable/squarebutton"
             android:text="MAX"
-            android:textSize="12sp" />
-
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/setBetButton"
-            android:layout_width="50dp"
-            android:layout_height="30dp"
-            android:background="@drawable/squarebutton"
-            android:text="SET"
-            android:textSize="12sp" />
+            android:textAlignment="center"
+            android:textSize="14sp" />
 
     </LinearLayout>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/setBetButton"
+        android:layout_width="250dp"
+        android:layout_height="30dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginVertical="10dp"
+        android:background="@drawable/squarebutton"
+        android:text="Set"
+        android:textAlignment="center"
+        android:textSize="16sp" />
 
     <TextView
         android:id="@+id/chipsAmount"
@@ -171,5 +180,11 @@
             app:icon="@android:drawable/ic_media_play"
             app:iconTint="#FFEB3B" />
     </LinearLayout>
+
+    <ImageView
+        android:id="@+id/chipsImage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:srcCompat="@drawable/casino_chip_composition" />
 
 </LinearLayout>
