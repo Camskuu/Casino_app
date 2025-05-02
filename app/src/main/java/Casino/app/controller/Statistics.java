@@ -14,6 +14,7 @@ public class Statistics extends AppCompatActivity {
     private static int blackjackWins = 0;
     private static int blackjackGamesPlayed = 0;
     private static int blackjackChipsWon = 0;
+    private static int blackjackChipsLost = 0;
     private static int chipsBought = 0;
     private static String statsInfo = "";
     private static TextView statsText;
@@ -52,6 +53,7 @@ public class Statistics extends AppCompatActivity {
                 blackjackWins = 0;
                 blackjackGamesPlayed = 0;
                 blackjackChipsWon = 0;
+                blackjackChipsLost = 0;
 
                 chipsBought = 0;
 
@@ -86,7 +88,7 @@ public class Statistics extends AppCompatActivity {
                         "Games Played: " + getBlackjackGamesPlayed() + "\n" +
                         "Wins: " + getBlackjackWins() + "\n" +
                         "Chips Won: " + getBlackjackChipsWon() + "\n" +
-                        "Chips Lost: " + "place holder" + "\n\n" +
+                        "Chips Lost: " + getBlackjackChipsLost() + "\n\n" +
                         "Chips bought: " + getChipsBought() + "\n\n" +
                         "Current Chips: " + chips;
         statsText.setText(statsInfo);
@@ -96,9 +98,11 @@ public class Statistics extends AppCompatActivity {
     public static void addBlackjackWin() { blackjackWins++; }
     public static void addBlackjackGamePlayed() { blackjackGamesPlayed++; }
     public static void addBlackjackChipsWon(int amount) { blackjackChipsWon += amount; }
+    public static void addBlackjackChipsLoss(int amount) { blackjackChipsLost += amount; }
     public static int getBlackjackWins() { return blackjackWins; }
     public static int getBlackjackGamesPlayed() { return blackjackGamesPlayed; }
     public static int getBlackjackChipsWon() { return blackjackChipsWon; }
+    public static int getBlackjackChipsLost() { return blackjackChipsLost; }
     public static int getChipsBought(){ return chipsBought; }
     public static void setChipsBought(int chipsBought) {
         Statistics.chipsBought = chipsBought;

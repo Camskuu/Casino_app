@@ -61,6 +61,7 @@
             android:id="@+id/hitButton"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
+            android:backgroundTint="@color/darkgray"
             android:text="Hit" />
 
         <Button
@@ -68,6 +69,7 @@
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="16dp"
+            android:backgroundTint="@color/darkgray"
             android:text="Stand" />
 
     </LinearLayout>
@@ -88,7 +90,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal|center_vertical"
             android:layout_marginRight="10dp"
-            android:text="Current Bet: 10"
+            android:text="Current Bet: 0"
             android:textColor="@color/black"
             android:textStyle="bold" />
 
@@ -114,8 +116,17 @@
             android:id="@+id/maxBet"
             android:layout_width="50dp"
             android:layout_height="30dp"
+            android:layout_marginRight="10sp"
             android:background="@drawable/squarebutton"
             android:text="MAX"
+            android:textSize="12sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/setBetButton"
+            android:layout_width="50dp"
+            android:layout_height="30dp"
+            android:background="@drawable/squarebutton"
+            android:text="SET"
             android:textSize="12sp" />
 
     </LinearLayout>
@@ -143,22 +154,22 @@
 
         <Button
             android:id="@+id/newGameButton"
-            android:layout_width="125dp"
-            android:layout_height="50dp"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
             android:backgroundTint="@color/darkgray"
+            android:text="New Game"
             app:icon="@android:drawable/ic_media_play"
-            app:iconTint="#FFEB3B"
-            android:text="New Game" />
+            app:iconTint="#FFEB3B" />
 
         <Button
             android:id="@+id/homeButton"
-            android:layout_width="125dp"
-            android:layout_height="50dp"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
             android:layout_marginLeft="16dp"
             android:backgroundTint="@color/darkgray"
-            app:iconTint="#FFEB3B"
             android:text="Home"
-            app:icon="@android:drawable/ic_media_play" />
+            app:icon="@android:drawable/ic_media_play"
+            app:iconTint="#FFEB3B" />
     </LinearLayout>
 
 </LinearLayout>

@@ -85,13 +85,13 @@ public class Hand{
                 imageView.setImageResource(imgID);
             }
             //change the two numbers to change card size
-            addImg(layout, imageView, 150, 600);
+            addImg(layout, imageView, 200, 600);
         }
     }
 
     private void addImg (LinearLayout layout, ImageView imageView, int width, int height) {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(width,height);
-        params.setMargins(0,10,0,10);
+        params.setMargins(0,5,0,5);
         imageView.setLayoutParams(params);
         layout.addView(imageView);
     }
