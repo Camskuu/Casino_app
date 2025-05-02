@@ -12,7 +12,11 @@
         android:id="@+id/dealerText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="@color/black"
+        android:shadowColor="@color/black"
+        android:shadowDx="7"
+        android:shadowDy="7"
+        android:shadowRadius="5"
+        android:textColor="@color/Yellow"
         android:textSize="16sp"
         android:textStyle="bold" />
 
@@ -28,7 +32,11 @@
         android:id="@+id/playerText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="@color/black"
+        android:shadowColor="@color/black"
+        android:shadowDx="7"
+        android:shadowDy="7"
+        android:shadowRadius="5"
+        android:textColor="@color/Yellow"
         android:textSize="16sp"
         android:textStyle="bold" />
 
@@ -45,9 +53,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="8dp"
+        android:shadowColor="@color/black"
+        android:shadowDx="7"
+        android:shadowDy="7"
+        android:shadowRadius="5"
         android:text="Status"
         android:textAlignment="center"
-        android:textColor="@color/black"
+        android:textColor="@color/Yellow"
         android:textSize="20sp"
         android:textStyle="bold" />
 
@@ -90,8 +102,12 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal|center_vertical"
             android:layout_marginRight="10dp"
+            android:shadowColor="@color/black"
+            android:shadowDx="7"
+            android:shadowDy="7"
+            android:shadowRadius="5"
             android:text="Current Bet: 0"
-            android:textColor="@color/black"
+            android:textColor="@color/Yellow"
             android:textSize="16sp"
             android:textStyle="bold" />
 
