@@ -1,19 +1,14 @@
 package Casino.app.controller;
 
 import android.os.Bundle;
-import androidx.activity.EdgeToEdge;
+
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import Casino.app.R;
 import Casino.app.model.blackjack.Deck;
 import Casino.app.model.blackjack.Hand;
 
 
-import androidx.appcompat.app.AppCompatActivity;
-import android.view.View;
 import android.widget.*;
 
 public class Blackjack extends AppCompatActivity {
@@ -33,9 +28,9 @@ public class Blackjack extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_page1);
-        //playerText = findViewById(R.id.playerHand);
-        //dealerText = findViewById(R.id.dealerHand);
+        setContentView(R.layout.activity_blackjack);
+        playerText = findViewById(R.id.playerText);
+        dealerText = findViewById(R.id.dealerText);
         imgPlayerHand = findViewById(R.id.playerHand);
         imgDealerHand = findViewById(R.id.dealerHand);
 
@@ -63,6 +58,8 @@ public class Blackjack extends AppCompatActivity {
         newGameButton.setOnClickListener(v -> {
             imgPlayerHand.removeAllViews();
             imgDealerHand.removeAllViews();
+            playerText.setText(" ");
+            dealerText.setText(" ");
             setBet = false;
             betAmount = 0;
             betAmountView.setText("Current Bet: " + betAmount);
@@ -119,31 +116,22 @@ public class Blackjack extends AppCompatActivity {
         deck = new Deck();
         playerHand = new Hand();
         dealerHand = new Hand();
-
-
         playerHand.addCard(deck.drawCard());
         dealerHand.addCard(deck.drawCard());
         playerHand.addCard(deck.drawCard());
         dealerHand.addCard(deck.drawCard());
 
-       // while(setBet) {
-            //currBet = betAmount;        //save current bet amount
-            //Statistics.chips -= betAmount;      //update and display new chip amount
-            //chipsNum.setText("Number of chips: " + Statistics.chips);
-            updateUI(false, imgPlayerHand, imgDealerHand);
-            statusText.setText("Your move!");
-            //updateTxt();
+        updateUI(false, imgPlayerHand, imgDealerHand);
+        updateTxt(false);
+        statusText.setText("Your move!");
 
-        //}
     }
+
     private void hit(LinearLayout imgPlayerHand, LinearLayout imgDealerHand) {
         if (gameOver) return;
         if(!setBet) return;
+        updateTxt(false);
 
-//        if (Statistics.chips < betAmount) {
-//            statusText.setText("Not enough chips to bet!");  //check for sufficient chips
-//            return;
-//        }
         playerHand.addCard(deck.drawCard());
         updateUI(false, imgPlayerHand, imgDealerHand);
 
@@ -151,18 +139,13 @@ public class Blackjack extends AppCompatActivity {
             statusText.setText("You busted! Dealer wins.");
             Statistics.addBlackjackGamePlayed();
             Statistics.addBlackjackChipsLoss(currBet);
-            //Statistics.chips -= betAmount;
             gameOver = true;
         }
     }
     private void stand(LinearLayout imgPlayerHand, LinearLayout imgDealerHand) {
         if (gameOver) return;
         if (!setBet) return;
-
-//        if (Statistics.chips < betAmount) {
-//            statusText.setText("Not enough chips to bet!");  //check for sufficient chips
-//            return;
-//        }
+        updateTxt(true);
 
         while (dealerHand.getValue() < 17) {
             dealerHand.addCard(deck.drawCard());
@@ -170,10 +153,7 @@ public class Blackjack extends AppCompatActivity {
         updateUI(true, imgPlayerHand, imgDealerHand);
         int playerValue = playerHand.getValue();
         int dealerValue = dealerHand.getValue();
-
-
         Statistics.addBlackjackGamePlayed();
-
 
         if (dealerHand.isBust() || playerValue > dealerValue) {
             statusText.setText("You win!");
@@ -184,18 +164,19 @@ public class Blackjack extends AppCompatActivity {
         } else if (dealerValue > playerValue) {
             statusText.setText("Dealer wins!");
             Statistics.addBlackjackChipsLoss(currBet);
-            //Statistics.chips -= betAmount;
+
         } else {
             statusText.setText("It's a tie!");
+            Statistics.chips += currBet;
         }
         gameOver = true;
     }
-    private void updateTxt(){
+    private void updateTxt(boolean showDealerFull) {
         int playerValue = playerHand.getValue();
-        int dealerValue = dealerHand.getValue();
-        playerText.setText("Player's Score = " + playerValue);
-        dealerText.setText("Dealer's Score = " + dealerValue);
+        int dealerValue = showDealerFull ? dealerHand.getValue() : dealerHand.getValue();
 
+        playerText.setText("Player's Score = " + playerValue);
+        dealerText.setText("Dealer's Score = " + (showDealerFull ? dealerValue : "? + " + dealerValue));
     }
     private void updateUI(boolean showDealerFull, LinearLayout imgPlayerHand, LinearLayout imgDealerHand) {
         playerHand.displayHand(this, true, imgPlayerHand);
