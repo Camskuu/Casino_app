@@ -36,7 +36,7 @@ public class Roulette extends AppCompatActivity {
         chipCountText.setText("[" + Statistics.chips + " Chips]");
     }
     private void updateBetSizeText() {
-        betSizeText.setText("Bet Size: " + currentBetSize);
+        betSizeText.setText("[Bet Size: " + currentBetSize +"]  ");
     }
     TextView betSizeText;
     int currentBetSize = 0;
@@ -125,13 +125,13 @@ public class Roulette extends AppCompatActivity {
                 @Override
                 public void onAnimationEnd(Animation animation) {
                     double sectorAngle = 360.0 / 37.0;
-                    double visualOffset = -1.655;
+                    double visualOffset = -1.645;
                     double finalAngle = (360.0 - (degree % 360) + visualOffset + 360.0) % 360.0;
                     int index = (int)((finalAngle + (sectorAngle / 2.0)) / sectorAngle) % 37;
 
                     String result = numbers[index];
                     String color = getColorForNumber(result);
-                    resultText.setText("\tResult: " + result + " (" + color + ")");
+                    resultText.setText("Result: " + result + " (" + color + ")");
                     Statistics.addRouletteGame();
                     int totalWinAmount = 0;
                     boolean wonAnything = false;
