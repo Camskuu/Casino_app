@@ -106,9 +106,9 @@ public class Statistics extends AppCompatActivity {
                         "Games played: " + rouletteGamesPlayed + "\n" +
                         "Wins: " + rouletteWins + "\n" +
                         "Chips Won: " + rouletteChipsWon + "\n" +
-                        "Chips Lost: " + rouletteChipsLost + "\n\n" +
-                        "Bought chips: " + chipsBought + "\n" +
+                        "Chips Lost: " + rouletteChipsLost + "\n" +
                         "Win Rate: " + calcWinRate(rouletteGamesPlayed, rouletteWins) + "\n\n" +
+                        "Bought chips: " + chipsBought + "\n" +
                         "Current Chips: " + chips;
         statsText.setText(statsInfo);
     }
