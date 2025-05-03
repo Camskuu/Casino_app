@@ -1,19 +1,14 @@
 package Casino.app.controller;
 
 import android.os.Bundle;
-
 import androidx.appcompat.app.AppCompatActivity;
-
 import Casino.app.R;
 import Casino.app.model.blackjack.Deck;
 import Casino.app.model.blackjack.Hand;
-
-
 import android.view.View;
 import android.widget.*;
 
 public class Blackjack extends AppCompatActivity {
-
     private Deck deck;
     private Hand playerHand;
     private Hand dealerHand;
@@ -26,7 +21,6 @@ public class Blackjack extends AppCompatActivity {
     private int currBet = 0;
     private boolean setBet = false;
     private boolean gameOver = false;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -47,7 +41,6 @@ public class Blackjack extends AppCompatActivity {
         chipsNum = findViewById(R.id.chipsAmount);
         maxBet = findViewById(R.id.maxBet);
         setBetButton = findViewById(R.id.setBetButton);
-
         hitButton.setOnClickListener(v -> hit(imgPlayerHand, imgDealerHand));
         standButton.setOnClickListener(v -> stand(imgPlayerHand, imgDealerHand));
         increaseBet.setOnClickListener(v -> addBet());
@@ -75,8 +68,6 @@ public class Blackjack extends AppCompatActivity {
         startGame();
 
     }
-
-
     private void addBet(){
         if (setBet) return;
         if (betAmount < Statistics.chips) {
@@ -115,8 +106,6 @@ public class Blackjack extends AppCompatActivity {
             statusText.setText("Invalid bet amount.");
         }
     }
-
-
     private void startGame() {
         if (!setBet) {
             statusText.setText("Please place and set your bet.");
@@ -134,9 +123,7 @@ public class Blackjack extends AppCompatActivity {
         updateUI(false, imgPlayerHand, imgDealerHand);
         updateTxt(false);
         statusText.setText("Your move!");
-
     }
-
     private void hit(LinearLayout imgPlayerHand, LinearLayout imgDealerHand) {
         if (gameOver) return;
         if(!setBet) return;

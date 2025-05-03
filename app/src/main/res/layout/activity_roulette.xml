@@ -27,6 +27,8 @@
                 android:layout_marginBottom="8dp"
                 android:backgroundTint="@color/darkgray"
                 android:text="Home"
+                app:icon="@android:drawable/ic_media_play"
+                app:iconTint="#FFEB3B"
                 android:textColor="@android:color/white" />
 
 

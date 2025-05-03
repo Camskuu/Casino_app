@@ -16,6 +16,8 @@
         android:layout_marginTop="18dp"
         android:backgroundTint="@color/darkgray"
         android:text="Home"
+        app:icon="@android:drawable/ic_media_play"
+        app:iconTint="#FFEB3B"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 

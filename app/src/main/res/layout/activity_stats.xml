@@ -90,7 +90,7 @@
             android:layout_gravity="center"
             android:paddingTop="5dp"
             android:backgroundTint="@color/darkgray"
-            android:text="Back to start"
+            android:text="Home"
             android:textColor="@color/white"
             app:icon="@android:drawable/ic_media_play"
             app:iconTint="#FFEB3B" />
