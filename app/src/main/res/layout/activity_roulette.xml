@@ -3,13 +3,13 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#038A0D">
+    android:background="#038A0D"
+    tools:context=".controller.Roulette">
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true"
-        tools:context=".MainActivity">
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -49,15 +49,21 @@
             <Button
                 android:id="@+id/spinButton"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Spin" />
+                android:layout_height="50dp"
+                android:background="@drawable/squarebutton"
+                android:text="Spin"
+                android:textColor="@color/black"
+                android:textSize="20sp" />
 
             <Button
                 android:id="@+id/clearButton"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/squarebutton"
                 android:text="Clear Bets"
-                android:layout_marginTop="8dp" />
+                android:textColor="@color/black"
+                android:textSize="20sp" />
 
             <LinearLayout
                 android:orientation="horizontal"
@@ -70,22 +76,28 @@
                     android:id="@+id/decreaseBet"
                     android:layout_width="0dp"
                     android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:text="– Bet" />
+                    android:layout_height="50dp"
+                    android:background="@drawable/squarebutton"
+                    android:text="– Bet"
+                    android:textColor="@color/black" />
 
                 <Button
                     android:id="@+id/increaseBet"
                     android:layout_width="0dp"
                     android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:text="+ Bet" />
+                    android:layout_height="50dp"
+                    android:background="@drawable/squarebutton"
+                    android:text="+ Bet"
+                    android:textColor="@color/black" />
 
                 <Button
                     android:id="@+id/maxBet"
                     android:layout_width="0dp"
                     android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:text="Max Bet" />
+                    android:layout_height="50dp"
+                    android:background="@drawable/squarebutton"
+                    android:text="Max Bet"
+                    android:textColor="@color/black" />
             </LinearLayout>
 
             <LinearLayout
