@@ -1,5 +1,4 @@
 package Casino.app.controller;
-
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -14,24 +13,18 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
-
 import Casino.app.R;
 
-
 public class Roulette extends AppCompatActivity {
-
     ImageView wheelImage;
     TextView chipCountText;
-
     int degree = 0;
-
     String[] numbers = {
             "0", "32", "15", "19", "4", "21", "2", "25", "17", "34",
             "6", "27", "13", "36", "11", "30", "8", "23", "10", "5",
             "24", "16", "33", "1", "20", "14", "31", "9", "22", "18",
             "29", "7", "28", "12", "35", "3", "26"
     };
-
     GridLayout numberGrid;
     Button spinButton, clearButton;
     Button decreaseBet, increaseBet, maxBet;
@@ -45,10 +38,7 @@ public class Roulette extends AppCompatActivity {
     private void updateBetSizeText() {
         betSizeText.setText("Bet Size: " + currentBetSize);
     }
-
-
     TextView betSizeText;
-
     int currentBetSize = 0;
     boolean isSpinning = false;
 
@@ -56,7 +46,6 @@ public class Roulette extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_roulette);
-
         wheelImage = findViewById(R.id.wheelImage);
         numberGrid = findViewById(R.id.numberGrid);
         spinButton = findViewById(R.id.spinButton);
@@ -69,7 +58,6 @@ public class Roulette extends AppCompatActivity {
         decreaseBet = findViewById(R.id.decreaseBet);
         increaseBet = findViewById(R.id.increaseBet);
         maxBet = findViewById(R.id.maxBet);
-
         decreaseBet.setOnClickListener(v -> {
             if (!isSpinning && currentBetSize > 10) {
                 currentBetSize -= 10;
@@ -79,30 +67,24 @@ public class Roulette extends AppCompatActivity {
                 updateBetSizeText();
             }
         });
-
         increaseBet.setOnClickListener(v -> {
             if (!isSpinning && Statistics.chips >= currentBetSize + 10) {
                 currentBetSize += 10;
                 updateBetSizeText();
             }
         });
-
         maxBet.setOnClickListener(v -> {
             if (!isSpinning && Statistics.chips > 0) {
                 currentBetSize = Statistics.chips;
                 updateBetSizeText();
             }
         });
-
-
         Button homeButton = findViewById(R.id.homeButton);
         homeButton.setOnClickListener(v -> finish());
-
         for (int i = 1; i <= 36; i++) {
             String key = String.valueOf(i);
             addBetButtonWithColor(key);
         }
-
         addGroupBetButton("0", Color.parseColor("#228B22"), Color.BLACK);
         addGroupBetButton("Red", Color.RED, Color.WHITE);
         addGroupBetButton("Black", Color.BLACK, Color.WHITE);
@@ -115,15 +97,12 @@ public class Roulette extends AppCompatActivity {
                 Toast.makeText(this, "Place at least one bet.", Toast.LENGTH_SHORT).show();
                 return;
             }
-
             int totalCost = 0;
             for (int val : betMap.values()) totalCost += val;
-
             if (totalCost > Statistics.chips) {
                 Toast.makeText(this, "Not enough chips to cover your bets!", Toast.LENGTH_SHORT).show();
                 return;
             }
-
             isSpinning = true;
             setAllButtonsEnabled(false);
             spinButton.setEnabled(false);
@@ -131,10 +110,8 @@ public class Roulette extends AppCompatActivity {
             increaseBet.setEnabled(false);
             decreaseBet.setEnabled(false);
             maxBet.setEnabled(false);
-
             int oldDegree = degree % 360;
             degree = random.nextInt(3600) + 720;
-
             RotateAnimation rotate = new RotateAnimation(
                     oldDegree, degree,
                     Animation.RELATIVE_TO_SELF, 0.5f,
@@ -142,11 +119,9 @@ public class Roulette extends AppCompatActivity {
             rotate.setDuration(4000);
             rotate.setFillAfter(true);
             wheelImage.startAnimation(rotate);
-
             rotate.setAnimationListener(new Animation.AnimationListener() {
                 @Override
                 public void onAnimationStart(Animation animation) {}
-
                 @Override
                 public void onAnimationEnd(Animation animation) {
                     double sectorAngle = 360.0 / 37.0;
@@ -157,18 +132,9 @@ public class Roulette extends AppCompatActivity {
                     String result = numbers[index];
                     String color = getColorForNumber(result);
                     resultText.setText("Result: " + result + " (" + color + ")");
-
-
                     Statistics.addRouletteGame();
-
                     int totalWinAmount = 0;
-                    int totalBetAmount = 0;
                     boolean wonAnything = false;
-
-// Add all placed bet costs to totalBetAmount
-                    for (Map.Entry<String, Integer> entry : betMap.entrySet()) {
-                        totalBetAmount += entry.getValue();
-                    }
 
 // Straight bet (35:1)
                     if (betMap.containsKey(result)) {
@@ -226,14 +192,10 @@ public class Roulette extends AppCompatActivity {
                             Toast.makeText(Roulette.this, "You won on 3rd 12! (+ " + win + ")", Toast.LENGTH_SHORT).show();
                         }
                     }
-
-// Deduct only losing bets
                     for (Map.Entry<String, Integer> entry : betMap.entrySet()) {
                         String betKey = entry.getKey();
                         int betAmount = entry.getValue();
-
                         boolean won = false;
-
                         if (betKey.equals(result)) {
                             won = true;
                         }
@@ -248,21 +210,16 @@ public class Roulette extends AppCompatActivity {
                                 won = true;
                             }
                         }
-
                         if (!won) {
                             Statistics.chips -= betAmount;
                             Statistics.addRouletteChipsLost(betAmount);
                         }
                     }
-
                     if (wonAnything) {
                         Statistics.addRouletteWin();
                     }
-
                     Statistics.chips += totalWinAmount;
                     updateChipDisplay();
-
-
 
                     isSpinning = false;
                     setAllButtonsEnabled(true);
@@ -272,13 +229,10 @@ public class Roulette extends AppCompatActivity {
                     decreaseBet.setEnabled(true);
                     maxBet.setEnabled(true);
                 }
-
-
                 @Override
                 public void onAnimationRepeat(Animation animation) {}
             });
         });
-
         clearButton.setOnClickListener(view -> {
             if (isSpinning) return;
             betMap.clear();
@@ -311,39 +265,11 @@ public class Roulette extends AppCompatActivity {
             btn.setEnabled(enabled);
         }
     }
-
-    private void addBetButton(String key, int bgColor, int textColor) {
-        Button button = new Button(this);
-        button.setText(key);
-        button.setBackgroundColor(bgColor);
-        button.setTextColor(textColor);
-
-        button.setOnClickListener(v -> {
-            int count = betMap.getOrDefault(key, 0) + currentBetSize;
-            betMap.put(key, count);
-            button.setText(key + " (x" + count + ")");
-            GradientDrawable border = new GradientDrawable();
-            border.setColor(bgColor);
-            border.setStroke(5, Color.YELLOW);
-            button.setBackground(border);
-        });
-
-        GridLayout.LayoutParams params = new GridLayout.LayoutParams();
-        params.width = 0;
-        params.height = GridLayout.LayoutParams.WRAP_CONTENT;
-        params.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
-        button.setLayoutParams(params);
-
-        numberGrid.addView(button);
-        buttonMap.put(key, button);
-    }
-
     private void addGroupBetButton(String key, int bgColor, int textColor) {
         Button button = new Button(this);
         button.setText(key);
         button.setBackgroundColor(bgColor);
         button.setTextColor(textColor);
-
         button.setOnClickListener(v -> {
             if (currentBetSize == 0) return;
             int count = betMap.getOrDefault(key, 0) + currentBetSize;
@@ -354,7 +280,6 @@ public class Roulette extends AppCompatActivity {
             border.setStroke(5, Color.YELLOW);
             button.setBackground(border);
         });
-
         GridLayout.LayoutParams params = new GridLayout.LayoutParams();
         params.width = 0;
         params.height = GridLayout.LayoutParams.WRAP_CONTENT;
@@ -364,7 +289,6 @@ public class Roulette extends AppCompatActivity {
         numberGrid.addView(button);
         buttonMap.put(key, button);
     }
-
     private void addBetButtonWithColor(String key) {
         String color = getColorForNumber(key);
         int bg = color.equals("Red") ? Color.RED : Color.BLACK;
@@ -393,7 +317,6 @@ public class Roulette extends AppCompatActivity {
         numberGrid.addView(button);
         buttonMap.put(key, button);
     }
-
     private String getColorForNumber(String number) {
         switch (number) {
             case "0": return "Green";
