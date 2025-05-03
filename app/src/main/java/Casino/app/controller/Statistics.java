@@ -89,6 +89,12 @@ public class Statistics extends AppCompatActivity {
                         "Wins: " + getBlackjackWins() + "\n" +
                         "Chips Won: " + getBlackjackChipsWon() + "\n" +
                         "Chips Lost: " + getBlackjackChipsLost() + "\n\n" +
+                        "Roulette Statistics:\n" +
+                        "---------------------------\n" +
+                        "Games played: " + "place holder" + "\n" +
+                        "Wins: " + "place holder" + "\n" +
+                        "Chips Won: " + "place holder" + "\n" +
+                        "Chips Lost: " + "place holder" + "\n\n" +
                         "Chips bought: " + getChipsBought() + "\n\n" +
                         "Current Chips: " + chips;
         statsText.setText(statsInfo);
