@@ -122,7 +122,7 @@ public class Roulette extends AppCompatActivity {
                 @Override
                 public void onAnimationEnd(Animation animation) {
                     double sectorAngle = 360.0 / 37.0;
-                    double visualOffset = -.95;
+                    double visualOffset = -1.550;
                     double finalAngle = (360.0 - (degree % 360) + visualOffset + 360.0) % 360.0;
                     int index = (int)((finalAngle + (sectorAngle / 2.0)) / sectorAngle) % 37;
 
