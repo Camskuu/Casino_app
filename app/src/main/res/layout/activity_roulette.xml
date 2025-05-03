@@ -109,8 +109,7 @@
                     android:id="@+id/betSizeText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="24dp"
-                    android:text="Bet Size: 1"
+                    android:text="Bet Size: 0"
                     android:textColor="#FFFFFF"
                     android:textSize="17dp" />
 

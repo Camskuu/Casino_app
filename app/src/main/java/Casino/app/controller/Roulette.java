@@ -17,9 +17,12 @@ import java.util.Random;
 
 import Casino.app.R;
 
+
 public class Roulette extends AppCompatActivity {
 
     ImageView wheelImage;
+    TextView chipCountText;
+
     int degree = 0;
 
     String[] numbers = {
@@ -36,8 +39,17 @@ public class Roulette extends AppCompatActivity {
     Map<String, Integer> betMap = new HashMap<>();
     Map<String, Button> buttonMap = new HashMap<>();
     Random random = new Random();
+    private void updateChipDisplay() {
+        chipCountText.setText("[" + Statistics.chips + " Chips]");
+    }
+    private void updateBetSizeText() {
+        betSizeText.setText("Bet Size: " + currentBetSize);
+    }
 
-    int currentBetSize = 1;
+
+    TextView betSizeText;
+
+    int currentBetSize = 0;
     boolean isSpinning = false;
 
     @Override
@@ -50,33 +62,41 @@ public class Roulette extends AppCompatActivity {
         spinButton = findViewById(R.id.spinButton);
         clearButton = findViewById(R.id.clearButton);
         resultText = findViewById(R.id.resultText);
+        chipCountText = findViewById(R.id.chipCountText);
+        updateChipDisplay();
+        betSizeText = findViewById(R.id.betSizeText);
+        updateBetSizeText();
         decreaseBet = findViewById(R.id.decreaseBet);
         increaseBet = findViewById(R.id.increaseBet);
         maxBet = findViewById(R.id.maxBet);
 
-        Button homeButton = findViewById(R.id.homeButton);
-        homeButton.setOnClickListener(v -> finish());
-
         decreaseBet.setOnClickListener(v -> {
-            if (!isSpinning && currentBetSize > 1) {
-                currentBetSize--;
-                Toast.makeText(this, "Bet size: " + currentBetSize, Toast.LENGTH_SHORT).show();
+            if (!isSpinning && currentBetSize > 10) {
+                currentBetSize -= 10;
+                updateBetSizeText();
+            } else if (!isSpinning) {
+                currentBetSize = 0;
+                updateBetSizeText();
             }
         });
 
         increaseBet.setOnClickListener(v -> {
-            if (!isSpinning) {
-                currentBetSize++;
-                Toast.makeText(this, "Bet size: " + currentBetSize, Toast.LENGTH_SHORT).show();
+            if (!isSpinning && Statistics.chips >= currentBetSize + 10) {
+                currentBetSize += 10;
+                updateBetSizeText();
             }
         });
 
         maxBet.setOnClickListener(v -> {
-            if (!isSpinning) {
-                currentBetSize = 10;
-                Toast.makeText(this, "Max bet size: " + currentBetSize, Toast.LENGTH_SHORT).show();
+            if (!isSpinning && Statistics.chips > 0) {
+                currentBetSize = Statistics.chips;
+                updateBetSizeText();
             }
         });
+
+
+        Button homeButton = findViewById(R.id.homeButton);
+        homeButton.setOnClickListener(v -> finish());
 
         for (int i = 1; i <= 36; i++) {
             String key = String.valueOf(i);
@@ -93,6 +113,14 @@ public class Roulette extends AppCompatActivity {
         spinButton.setOnClickListener(view -> {
             if (betMap.isEmpty() || isSpinning) {
                 Toast.makeText(this, "Place at least one bet.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            int totalCost = 0;
+            for (int val : betMap.values()) totalCost += val;
+
+            if (totalCost > Statistics.chips) {
+                Toast.makeText(this, "Not enough chips to cover your bets!", Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -122,7 +150,7 @@ public class Roulette extends AppCompatActivity {
                 @Override
                 public void onAnimationEnd(Animation animation) {
                     double sectorAngle = 360.0 / 37.0;
-                    double visualOffset = -1.550;
+                    double visualOffset = -1.5450;
                     double finalAngle = (360.0 - (degree % 360) + visualOffset + 360.0) % 360.0;
                     int index = (int)((finalAngle + (sectorAngle / 2.0)) / sectorAngle) % 37;
 
@@ -130,28 +158,111 @@ public class Roulette extends AppCompatActivity {
                     String color = getColorForNumber(result);
                     resultText.setText("Result: " + result + " (" + color + ")");
 
-                    if (betMap.containsKey(result)) {
-                        int winAmount = betMap.get(result);
-                        Toast.makeText(Roulette.this, "You won on " + result + " (x" + winAmount + ")!", Toast.LENGTH_SHORT).show();
+
+                    Statistics.addRouletteGame();
+
+                    int totalWinAmount = 0;
+                    int totalBetAmount = 0;
+                    boolean wonAnything = false;
+
+// Add all placed bet costs to totalBetAmount
+                    for (Map.Entry<String, Integer> entry : betMap.entrySet()) {
+                        totalBetAmount += entry.getValue();
                     }
 
+// Straight bet (35:1)
+                    if (betMap.containsKey(result)) {
+                        int bet = betMap.get(result);
+                        int win = bet * 35;
+                        totalWinAmount += win;
+                        Statistics.addRouletteChipsWon(win);
+                        wonAnything = true;
+                        Toast.makeText(Roulette.this, "You won on " + result + "! (+ " + win + ")", Toast.LENGTH_SHORT).show();
+                    }
+
+// Color bets (1:1)
                     if (color.equals("Red") && betMap.containsKey("Red")) {
-                        int winAmount = betMap.get("Red");
-                        Toast.makeText(Roulette.this, "You won on Red! (x" + winAmount + ")", Toast.LENGTH_SHORT).show();
+                        int bet = betMap.get("Red");
+                        int win = bet;
+                        totalWinAmount += win;
+                        Statistics.addRouletteChipsWon(win);
+                        wonAnything = true;
+                        Toast.makeText(Roulette.this, "You won on Red! (+ " + win + ")", Toast.LENGTH_SHORT).show();
                     }
                     if (color.equals("Black") && betMap.containsKey("Black")) {
-                        int winAmount = betMap.get("Black");
-                        Toast.makeText(Roulette.this, "You won on Black! (x" + winAmount + ")", Toast.LENGTH_SHORT).show();
+                        int bet = betMap.get("Black");
+                        int win = bet;
+                        totalWinAmount += win;
+                        Statistics.addRouletteChipsWon(win);
+                        wonAnything = true;
+                        Toast.makeText(Roulette.this, "You won on Black! (+ " + win + ")", Toast.LENGTH_SHORT).show();
                     }
 
-                    int resultNum = Integer.parseInt(result);
-                    if (resultNum >= 1 && resultNum <= 12 && betMap.containsKey("1st 12")) {
-                        Toast.makeText(Roulette.this, "You won on 1st 12!", Toast.LENGTH_SHORT).show();
-                    } else if (resultNum >= 13 && resultNum <= 24 && betMap.containsKey("2nd 12")) {
-                        Toast.makeText(Roulette.this, "You won on 2nd 12!", Toast.LENGTH_SHORT).show();
-                    } else if (resultNum >= 25 && resultNum <= 36 && betMap.containsKey("3rd 12")) {
-                        Toast.makeText(Roulette.this, "You won on 3rd 12!", Toast.LENGTH_SHORT).show();
+// Dozen bets (2:1)
+                    if (!result.equals("0")) {
+                        int resultNum = Integer.parseInt(result);
+                        if (resultNum >= 1 && resultNum <= 12 && betMap.containsKey("1st 12")) {
+                            int bet = betMap.get("1st 12");
+                            int win = bet * 2;
+                            totalWinAmount += win;
+                            Statistics.addRouletteChipsWon(win);
+                            wonAnything = true;
+                            Toast.makeText(Roulette.this, "You won on 1st 12! (+ " + win + ")", Toast.LENGTH_SHORT).show();
+                        }
+                        if (resultNum >= 13 && resultNum <= 24 && betMap.containsKey("2nd 12")) {
+                            int bet = betMap.get("2nd 12");
+                            int win = bet * 2;
+                            totalWinAmount += win;
+                            Statistics.addRouletteChipsWon(win);
+                            wonAnything = true;
+                            Toast.makeText(Roulette.this, "You won on 2nd 12! (+ " + win + ")", Toast.LENGTH_SHORT).show();
+                        }
+                        if (resultNum >= 25 && resultNum <= 36 && betMap.containsKey("3rd 12")) {
+                            int bet = betMap.get("3rd 12");
+                            int win = bet * 2;
+                            totalWinAmount += win;
+                            Statistics.addRouletteChipsWon(win);
+                            wonAnything = true;
+                            Toast.makeText(Roulette.this, "You won on 3rd 12! (+ " + win + ")", Toast.LENGTH_SHORT).show();
+                        }
                     }
+
+// Deduct only losing bets
+                    for (Map.Entry<String, Integer> entry : betMap.entrySet()) {
+                        String betKey = entry.getKey();
+                        int betAmount = entry.getValue();
+
+                        boolean won = false;
+
+                        if (betKey.equals(result)) {
+                            won = true;
+                        }
+                        if ((betKey.equals("Red") && color.equals("Red")) || (betKey.equals("Black") && color.equals("Black"))) {
+                            won = true;
+                        }
+                        if (!result.equals("0")) {
+                            int resultNum = Integer.parseInt(result);
+                            if ((betKey.equals("1st 12") && resultNum >= 1 && resultNum <= 12) ||
+                                    (betKey.equals("2nd 12") && resultNum >= 13 && resultNum <= 24) ||
+                                    (betKey.equals("3rd 12") && resultNum >= 25 && resultNum <= 36)) {
+                                won = true;
+                            }
+                        }
+
+                        if (!won) {
+                            Statistics.chips -= betAmount;
+                            Statistics.addRouletteChipsLost(betAmount);
+                        }
+                    }
+
+                    if (wonAnything) {
+                        Statistics.addRouletteWin();
+                    }
+
+                    Statistics.chips += totalWinAmount;
+                    updateChipDisplay();
+
+
 
                     isSpinning = false;
                     setAllButtonsEnabled(true);
@@ -161,6 +272,7 @@ public class Roulette extends AppCompatActivity {
                     decreaseBet.setEnabled(true);
                     maxBet.setEnabled(true);
                 }
+
 
                 @Override
                 public void onAnimationRepeat(Animation animation) {}
@@ -233,6 +345,7 @@ public class Roulette extends AppCompatActivity {
         button.setTextColor(textColor);
 
         button.setOnClickListener(v -> {
+            if (currentBetSize == 0) return;
             int count = betMap.getOrDefault(key, 0) + currentBetSize;
             betMap.put(key, count);
             button.setText(key + " (x" + count + ")");
@@ -263,6 +376,7 @@ public class Roulette extends AppCompatActivity {
         button.setTextColor(Color.BLACK);
 
         button.setOnClickListener(v -> {
+            if (currentBetSize == 0) return;
             int count = betMap.getOrDefault(key, 0) + currentBetSize;
             betMap.put(key, count);
             button.setText(key + " (x" + count + ")");

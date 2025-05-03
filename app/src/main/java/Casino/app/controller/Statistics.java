@@ -16,6 +16,11 @@ public class Statistics extends AppCompatActivity {
     private static int blackjackChipsWon = 0;
     private static int blackjackChipsLost = 0;
     private static int chipsBought = 0;
+    private static int rouletteGamesPlayed = 0;
+    private static int rouletteWins = 0;
+    private static int rouletteChipsWon = 0;
+    private static int rouletteChipsLost = 0;
+
     private static String statsInfo = "";
     private static TextView statsText;
     private static Button buyChipsButton , resetStatsButton;
@@ -91,11 +96,10 @@ public class Statistics extends AppCompatActivity {
                         "Chips Lost: " + getBlackjackChipsLost() + "\n\n" +
                         "Roulette Statistics:\n" +
                         "---------------------------\n" +
-                        "Games played: " + "place holder" + "\n" +
-                        "Wins: " + "place holder" + "\n" +
-                        "Chips Won: " + "place holder" + "\n" +
-                        "Chips Lost: " + "place holder" + "\n\n" +
-                        "Chips bought: " + getChipsBought() + "\n\n" +
+                        "Games played: " + rouletteGamesPlayed + "\n" +
+                        "Wins: " + rouletteWins + "\n" +
+                        "Chips Won: " + rouletteChipsWon + "\n" +
+                        "Chips Lost: " + rouletteChipsLost + "\n\n" +
                         "Current Chips: " + chips;
         statsText.setText(statsInfo);
     }
@@ -109,6 +113,11 @@ public class Statistics extends AppCompatActivity {
     public static int getBlackjackGamesPlayed() { return blackjackGamesPlayed; }
     public static int getBlackjackChipsWon() { return blackjackChipsWon; }
     public static int getBlackjackChipsLost() { return blackjackChipsLost; }
+    public static void addRouletteGame() { rouletteGamesPlayed++; }
+    public static void addRouletteWin() { rouletteWins++; }
+    public static void addRouletteChipsWon(int amount) { rouletteChipsWon += amount; }
+    public static void addRouletteChipsLost(int amount) { rouletteChipsLost += amount; }
+
     public static int getChipsBought(){ return chipsBought; }
     public static void setChipsBought(int chipsBought) {
         Statistics.chipsBought = chipsBought;
