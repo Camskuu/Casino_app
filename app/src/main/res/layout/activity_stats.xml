@@ -29,12 +29,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:paddingTop="32dp"
-            android:text="Statistics"
-            android:textStyle="bold"
-            android:textColor="@color/Yellow"
             android:fontFamily="cursive"
-            android:textSize="30sp" />
+            android:paddingTop="32dp"
+            android:shadowColor="@color/white"
+            android:shadowDx="3"
+            android:shadowDy="3"
+            android:shadowRadius="5"
+            android:text="Statistics"
+            android:textColor="@color/Yellow"
+            android:textSize="30sp"
+            android:textStyle="bold" />
 
         <ScrollView
             android:layout_width="match_parent"
@@ -46,8 +50,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="top"
-                android:paddingTop="5dp"
                 android:gravity="center"
+                android:paddingTop="5dp"
+                android:shadowColor="@color/white"
+                android:shadowDx="3"
+                android:shadowDy="3"
+                android:shadowRadius="5"
                 android:text="Loading..."
                 android:textColor="@color/Yellow"
                 android:textSize="23dp" />
