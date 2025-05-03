@@ -60,6 +60,11 @@ public class Statistics extends AppCompatActivity {
                 blackjackChipsWon = 0;
                 blackjackChipsLost = 0;
 
+                rouletteGamesPlayed = 0;
+                rouletteWins = 0;
+                rouletteChipsWon = 0;
+                rouletteChipsLost = 0;
+
                 chipsBought = 0;
 
                 updateStats();
@@ -87,23 +92,36 @@ public class Statistics extends AppCompatActivity {
                         "Loses: " + Slots.getLosses() + "\n" +
                         "Jackpots: " + Slots.getJackpots() + "\n" +
                         "Chips Won: " + Slots.getChipsWon() + "\n" +
-                        "Chips Lost: " + Slots.getChipsLost() + "\n\n" +
+                        "Chips Lost: " + Slots.getChipsLost() + "\n" +
+                        "Win Rate: " + calcWinRate(Slots.getTotalSpins(), Slots.getWins()) + "\n\n" +
                         "Blackjack Statistics:\n" +
                         "---------------------------\n" +
                         "Games Played: " + getBlackjackGamesPlayed() + "\n" +
                         "Wins: " + getBlackjackWins() + "\n" +
                         "Chips Won: " + getBlackjackChipsWon() + "\n" +
-                        "Chips Lost: " + getBlackjackChipsLost() + "\n\n" +
+                        "Chips Lost: " + getBlackjackChipsLost() + "\n" +
+                        "Win Rate: " + calcWinRate(getBlackjackGamesPlayed(), getBlackjackWins()) + "\n\n" +
                         "Roulette Statistics:\n" +
                         "---------------------------\n" +
                         "Games played: " + rouletteGamesPlayed + "\n" +
                         "Wins: " + rouletteWins + "\n" +
                         "Chips Won: " + rouletteChipsWon + "\n" +
                         "Chips Lost: " + rouletteChipsLost + "\n\n" +
+                        "Bought chips: " + chipsBought + "\n" +
+                        "Win Rate: " + calcWinRate(rouletteGamesPlayed, rouletteWins) + "\n\n" +
                         "Current Chips: " + chips;
         statsText.setText(statsInfo);
     }
 
+    private static String calcWinRate(int gamesPlayed, int wins) {
+        if (gamesPlayed == 0){
+            return "N/A";
+        }
+
+        double rate = ((double)wins/gamesPlayed) * 100.0;
+        double roundedRate = Math.round(rate * 100.0) / 100.0;
+        return roundedRate + "%";
+    }
     //Blackjack Stats
     public static void addBlackjackWin() { blackjackWins++; }
     public static void addBlackjackGamePlayed() { blackjackGamesPlayed++; }
@@ -113,10 +131,14 @@ public class Statistics extends AppCompatActivity {
     public static int getBlackjackGamesPlayed() { return blackjackGamesPlayed; }
     public static int getBlackjackChipsWon() { return blackjackChipsWon; }
     public static int getBlackjackChipsLost() { return blackjackChipsLost; }
+
+    //Roulette methods
     public static void addRouletteGame() { rouletteGamesPlayed++; }
     public static void addRouletteWin() { rouletteWins++; }
     public static void addRouletteChipsWon(int amount) { rouletteChipsWon += amount; }
     public static void addRouletteChipsLost(int amount) { rouletteChipsLost += amount; }
+
+    //Chips methods
 
     public static int getChipsBought(){ return chipsBought; }
     public static void setChipsBought(int chipsBought) {
