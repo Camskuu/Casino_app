@@ -44,8 +44,8 @@
 
                 <ImageView
                     android:id="@+id/arrow"
-                    android:layout_width="13dp"
-                    android:layout_height="20dp"
+                    android:layout_width="16dp"
+                    android:layout_height="22dp"
                     android:layout_gravity="top|center_horizontal"
                     android:src="@drawable/arrow" />
             </FrameLayout>
