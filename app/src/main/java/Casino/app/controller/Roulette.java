@@ -131,7 +131,7 @@ public class Roulette extends AppCompatActivity {
 
                     String result = numbers[index];
                     String color = getColorForNumber(result);
-                    resultText.setText("Result: " + result + " (" + color + ")");
+                    resultText.setText("\tResult: " + result + " (" + color + ")");
                     Statistics.addRouletteGame();
                     int totalWinAmount = 0;
                     boolean wonAnything = false;
