@@ -15,7 +15,7 @@
         android:layout_marginStart="12dp"
         android:layout_marginTop="18dp"
         android:backgroundTint="@color/darkgray"
-        android:text="@string/back_to_start"
+        android:text="Home"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 

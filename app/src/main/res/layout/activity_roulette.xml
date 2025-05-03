@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -24,7 +25,10 @@
                 android:layout_height="53dp"
                 android:layout_gravity="start"
                 android:layout_marginBottom="8dp"
-                android:text="Home" />
+                android:backgroundTint="@color/darkgray"
+                android:text="Home"
+                android:textColor="@android:color/white" />
+
 
             <FrameLayout
                 android:id="@+id/wheelContainer"
@@ -46,7 +50,7 @@
                     android:src="@drawable/arrow" />
             </FrameLayout>
 
-            <Button
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/spinButton"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
@@ -55,7 +59,7 @@
                 android:textColor="@color/black"
                 android:textSize="20sp" />
 
-            <Button
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/clearButton"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
@@ -72,7 +76,7 @@
                 android:gravity="center"
                 android:layout_marginTop="8dp">
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/decreaseBet"
                     android:layout_width="0dp"
                     android:layout_weight="1"
@@ -81,7 +85,7 @@
                     android:text="– Bet"
                     android:textColor="@color/black" />
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/increaseBet"
                     android:layout_width="0dp"
                     android:layout_weight="1"
@@ -90,7 +94,7 @@
                     android:text="+ Bet"
                     android:textColor="@color/black" />
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/maxBet"
                     android:layout_width="0dp"
                     android:layout_weight="1"
