@@ -321,7 +321,8 @@ public class Roulette extends AppCompatActivity {
         switch (number) {
             case "0": return "Green";
             case "15": case "2": case "4": case "27": case "36": case "30": case "23": case "5":
-            case "16": case "1": case "14": case "9": case "18": case "7": case "3":
+            case "16": case "1": case "14": case "9": case "18": case "7": case "3": case "12":
+            case "37": case "17":
                 return "Red";
             default:
                 return "Black";
