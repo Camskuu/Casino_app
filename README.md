@@ -1,4 +1,11 @@
-# Casino-App
+# Casino-App 
+Rowdy Riches by High-Stakes Studios
+Cameron Bergeron - anl176
+Jason Phung - inm275
+Devin McArdle - cej469
+Ryan Vick - cnp593
+Riley Letran - try503
+
 This app will have 5 pages and 3 games
 
 Instructions:
@@ -31,9 +38,3 @@ Roulette:
     Place a bet depending on where the player thinks the arrow will land on the Roulette
     Earnings depends on where the player places their chips and amount placed on the board
     If the arrow lands does not land anywhere the player has chips bet, they lose all the chips on the board (rip bozo)
-
-This is a test by Cameron Bergeron- Anl176
-
-This is a test by Jason Phung - inm275
-
-This is a test by Devin McArdle - cej469
