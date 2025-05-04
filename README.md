@@ -23,11 +23,14 @@ BlackJack:
 
    To start the game, place a bet and press the set button.
     To win get a score of at most 21 while also obtaining a higher score than the Dealer
-    Scoring guide:
+    
+   Scoring guide:
     
    *Numbers are as is (3's is 3, or 8's is 8) (wow)
+   
    *Royals (or Faces) are always 10 points
-    *Aces can be 1's or 11's depends on the situation to the hand's benefit
+    
+   *Aces can be 1's or 11's depends on the situation to the hand's benefit
         
    Blackjack refers to when 21 is scored within the first 2 cards
     Standing will end your turn and the Dealer will proceed to draw cards
@@ -42,7 +45,9 @@ Slots:
     After spinning, depending on how many images are matching will returned a defined multiplier of their bet amount
     
    *No Matches returns nothing (lol)
+   
    *Matches of 2 images gives 2x multiplier
+   
    *Matches of all 3 gives a 5x multiplier
 
 Roulette:
