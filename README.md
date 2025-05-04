@@ -17,7 +17,10 @@ Select which game the player wants to interact with using the buttons
 Play the selected game and return to the main menu or exit the application when satisfied and won big numbers
 
 For Each Game:
+
 BlackJack:
+   To start the game, place a bet and press the set button.
+   
     Get a score of at most 21 while also obtaining a higher score than the Dealer
     Scoring guide:
         *Numbers are as is (3's is 3, or 8's is 8) (wow)
