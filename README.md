@@ -22,7 +22,7 @@ For Each Game:
 BlackJack:
 
    To start the game, place a bet and press the set button.
-    To win get a score of at most 21 while also obtaining a higher score than the Dealer
+   To win get a score of at most 21 while also obtaining a higher score than the Dealer
     
    Scoring guide:
     
@@ -45,8 +45,10 @@ Slots:
     After spinning, depending on how many images are matching will returned a defined multiplier of their bet amount
     
    *No Matches returns nothing (lol)
-    *Matches of 2 images gives 2x multiplier
-     *Matches of all 3 gives a 5x multiplier
+   
+   *Matches of 2 images gives 2x multiplier
+   
+   *Matches of all 3 gives a 5x multiplier
 
 Roulette:
 
