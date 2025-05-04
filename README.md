@@ -3,11 +3,11 @@ Rowdy Riches by High-Stakes Studios
 
 Team Members:
 
-Cameron Bergeron (anl176), 
-Jason Phung (inm275), 
-Devin McArdle (cej469), 
-Ryan Vick (cnp593), 
-Riley Letran (try503)
+ Cameron Bergeron (anl176), 
+ Jason Phung (inm275), 
+ Devin McArdle (cej469), 
+ Ryan Vick (cnp593), 
+ Riley Letran (try503)
 
 This app will have 5 pages and 3 games
 
@@ -31,7 +31,7 @@ BlackJack:
     Ties return the bet amount
 
 Slots:
-    Bet a set amount before spinning
+    Set a bet amount before spinning
     After spinning, depending on how many images are matching will returned a defined multiplier of their bet amount
         *No Matches returns nothing (lol)
         *Matches of 2 images gives 2x multiplier
