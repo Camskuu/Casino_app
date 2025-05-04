@@ -45,10 +45,8 @@ Slots:
     After spinning, depending on how many images are matching will returned a defined multiplier of their bet amount
     
    *No Matches returns nothing (lol)
-   
-   *Matches of 2 images gives 2x multiplier
-   
-   *Matches of all 3 gives a 5x multiplier
+    *Matches of 2 images gives 2x multiplier
+     *Matches of all 3 gives a 5x multiplier
 
 Roulette:
 
