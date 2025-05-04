@@ -13,9 +13,9 @@ This app will have 5 pages and 3 games
 
 Instructions:
 
-Launch the Application
-Select which game the player wants to interact with using the buttons
-Play the selected game and return to the main menu or exit the application when satisfied and won big numbers
+ Launch the Application
+ Select which game the player wants to interact with using the buttons
+ Play the selected game and return to the main menu or exit the application when satisfied and won big numbers
 
 For Each Game:
 
