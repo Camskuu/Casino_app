@@ -20,8 +20,7 @@ For Each Game:
 
 BlackJack:
    To start the game, place a bet and press the set button.
-   
-    Get a score of at most 21 while also obtaining a higher score than the Dealer
+    To win get a score of at most 21 while also obtaining a higher score than the Dealer
     Scoring guide:
         *Numbers are as is (3's is 3, or 8's is 8) (wow)
         *Royals (or Faces) are always 10 points
