@@ -2,16 +2,11 @@
 Rowdy Riches by High-Stakes Studios
 
 Team Members: 
-
-Cameron Bergeron - anl176
-
-Jason Phung - inm275
-
-Devin McArdle - cej469
-
-Ryan Vick - cnp593
-
-Riley Letran - try503
+Cameron Bergeron (anl176)
+Jason Phung (inm275)
+Devin McArdle (cej469)
+Ryan Vick (cnp593)
+Riley Letran (try503)
 
 This app will have 5 pages and 3 games
 
