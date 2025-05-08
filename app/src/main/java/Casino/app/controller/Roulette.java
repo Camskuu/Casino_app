@@ -15,6 +15,9 @@ import java.util.Map;
 import java.util.Random;
 import Casino.app.R;
 
+/**
+ * Activity class that handles the roulette game logic, UI elements, betting functionality, and wheel spinning animation.
+ */
 public class Roulette extends AppCompatActivity {
     ImageView wheelImage;
     TextView chipCountText;
@@ -32,16 +35,27 @@ public class Roulette extends AppCompatActivity {
     Map<String, Integer> betMap = new HashMap<>();
     Map<String, Button> buttonMap = new HashMap<>();
     Random random = new Random();
+    /**
+     * Updates the displayed chip count in the UI.
+     */
     private void updateChipDisplay() {
         chipCountText.setText("[" + Statistics.chips + " Chips]");
     }
+    /**
+     * Updates the displayed bet size in the UI.
+     */
     private void updateBetSizeText() {
         betSizeText.setText("[Bet Size: " + currentBetSize +"]  ");
     }
     TextView betSizeText;
     int currentBetSize = 0;
     boolean isSpinning = false;
-
+    /**
+     * Sets up the layout and initializes button listeners when the activity is created.
+     * Creates all betting buttons
+     * Tracks betting amount on board
+     * Does rng for how much to spin the wheel
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -120,8 +134,16 @@ public class Roulette extends AppCompatActivity {
             rotate.setFillAfter(true);
             wheelImage.startAnimation(rotate);
             rotate.setAnimationListener(new Animation.AnimationListener() {
+                /**
+                 * Needed for animation method
+                 */
                 @Override
                 public void onAnimationStart(Animation animation) {}
+                /**
+                 * Calculates the result of the roulette spin based on the final wheel position.
+                 * Displays result
+                 * Does payout based on what is landed on
+                 */
                 @Override
                 public void onAnimationEnd(Animation animation) {
                     double sectorAngle = 360.0 / 37.0;
@@ -229,6 +251,12 @@ public class Roulette extends AppCompatActivity {
                     decreaseBet.setEnabled(true);
                     maxBet.setEnabled(true);
                 }
+                /**
+                 * Checks if wheel is spinning
+                 * Clears bets
+                 * Sets button colors to default
+                 * Resets result display
+                 */
                 @Override
                 public void onAnimationRepeat(Animation animation) {}
             });
@@ -260,11 +288,17 @@ public class Roulette extends AppCompatActivity {
             resultText.setText("Result:");
         });
     }
+    /**
+     * Updates the UI to enable or disable all betting buttons.
+     */
     private void setAllButtonsEnabled(boolean enabled) {
         for (Button btn : buttonMap.values()) {
             btn.setEnabled(enabled);
         }
     }
+    /**
+     * When placing a bet on a button this highlights the button and displays the bet amount on the button
+     */
     private void addGroupBetButton(String key, int bgColor, int textColor) {
         Button button = new Button(this);
         button.setText(key);
@@ -289,6 +323,10 @@ public class Roulette extends AppCompatActivity {
         numberGrid.addView(button);
         buttonMap.put(key, button);
     }
+    /**
+     * Adds a bet button with a specified color and registers it in the UI.
+     * Displays and updates bet size
+     */
     private void addBetButtonWithColor(String key) {
         String color = getColorForNumber(key);
         int bg = color.equals("Red") ? Color.RED : Color.BLACK;
@@ -317,6 +355,9 @@ public class Roulette extends AppCompatActivity {
         numberGrid.addView(button);
         buttonMap.put(key, button);
     }
+    /**
+     * Set cases for what numbers are what color
+     */
     private String getColorForNumber(String number) {
         switch (number) {
             case "0": return "Green";
