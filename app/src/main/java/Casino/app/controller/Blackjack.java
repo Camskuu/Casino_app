@@ -11,7 +11,7 @@ import android.widget.*;
  * Blackjack activity for the Casino app.
  * Handles the UI and gameplay logic for a basic Blackjack game.
  *
- * @author High-Stakes Studios
+ * @author Cameron Bergeron
  */
 public class Blackjack extends AppCompatActivity {
     private Deck deck;

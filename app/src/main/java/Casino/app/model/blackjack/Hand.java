@@ -1,26 +1,40 @@
 package Casino.app.model.blackjack;
+
 import android.content.Context;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-
-import androidx.appcompat.app.AppCompatActivity;
 import java.util.ArrayList;
 import java.util.List;
-
 import Casino.app.R;
-import Casino.app.controller.Blackjack;
 
+/**
+ * Represents a player's or dealer's hand in Blackjack.
+ * Handles logic for scoring, bust detection, and card display.
+ *
+ * @author Cameron Bergeron
+ */
 public class Hand{
     private List<Card> cards;
 
+    /**
+     * Constructs an empty hand.
+     */
     public Hand() {
         cards = new ArrayList<>();
     }
 
+    /**
+     * @param card The Card to be added.
+     */
     public void addCard(Card card) {
         cards.add(card);
     }
 
+    /**
+     * Calculates the total value of the hand, accounting for Aces as 1 or 11.
+     *
+     * @return The total Blackjack value of the hand.
+     */
     public int getValue() {
         int value = 0;
         int aceCount = 0;
@@ -43,6 +57,13 @@ public class Hand{
 
         return value;
     }
+
+    /**
+     * Calculates the visible value of the hand,
+     * hiding the first card (used for the dealer's hidden card).
+     *
+     * @return The visible Blackjack value of the hand.
+     */
     public int getVisibleValue() {
         int value = 0;
         int aceCount = 0;
@@ -67,11 +88,11 @@ public class Hand{
     }
 
     /**
+     * Displays the cards in the hand using ImageViews inside a LinearLayout.
      *
-     * @param context
-     * @param showAll
-     * @param layout
-     * finds the image ID and calls addImg to add image to respective layouts
+     * @param context The application context.
+     * @param showAll If false, the first card is shown face-down.
+     * @param layout  The layout where cards are to be displayed.
      */
     public void displayHand(Context context, boolean showAll, LinearLayout layout) {
         layout.removeAllViews();  //clear previous cards
@@ -90,12 +111,12 @@ public class Hand{
     }
 
     /**
+     * Adds an ImageView (card image) to the given layout with specific size.
      *
-     * @param layout
-     * @param imageView
-     * @param width
-     * @param height
-     * takes params of image and adds to layout
+     * @param layout     The layout to add the image to.
+     * @param imageView  The image view representing a card.
+     * @param width      The width of the card image.
+     * @param height     The height of the card image.
      */
     private void addImg (LinearLayout layout, ImageView imageView, int width, int height) {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(width,height);
@@ -104,10 +125,19 @@ public class Hand{
         layout.addView(imageView);
     }
 
+    /**
+     * Checks whether the hand has busted (value over 21).
+     *
+     * @return True if the hand is a bust, false otherwise.
+     */
     public boolean isBust() {
         return getValue() > 21;
     }
 
+
+    /**
+     * Clears the hand, removing all cards.
+     */
     public void clear() {
         cards.clear();
     }

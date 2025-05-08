@@ -3,7 +3,7 @@ package Casino.app.model.blackjack;
 /**
  * Represents a single playing card in a standard 52-card deck used for Blackjack.
  *
- * @author High-Stakes Studios
+ * @author Cameron Bergeron
  */
 public class Card {
 
