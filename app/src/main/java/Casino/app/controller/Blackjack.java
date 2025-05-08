@@ -51,7 +51,6 @@ public class Blackjack extends AppCompatActivity {
         PageMovement.pageMoving(this, R.id.homeButton, MainActivity.class);
         hitButton.setVisibility(View.GONE);
         standButton.setVisibility(View.GONE);
-        //newGameButton.setOnClickListener(v -> startGame());
         newGameButton.setOnClickListener(v -> {
             imgPlayerHand.removeAllViews();
             imgDealerHand.removeAllViews();
