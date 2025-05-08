@@ -7,7 +7,12 @@ import Casino.app.model.blackjack.Deck;
 import Casino.app.model.blackjack.Hand;
 import android.view.View;
 import android.widget.*;
-
+/**
+ * Blackjack activity for the Casino app.
+ * Handles the UI and gameplay logic for a basic Blackjack game.
+ *
+ * @author High-Stakes Studios
+ */
 public class Blackjack extends AppCompatActivity {
     private Deck deck;
     private Hand playerHand;
@@ -21,6 +26,13 @@ public class Blackjack extends AppCompatActivity {
     private int currBet = 0;
     private boolean setBet = false;
     private boolean gameOver = false;
+
+    /**
+     * Initializes the Blackjack activity and sets up event listeners
+     * for UI components including betting and gameplay actions.
+     *
+     * @param savedInstanceState Previously saved state of the activity.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -67,6 +79,10 @@ public class Blackjack extends AppCompatActivity {
         startGame();
 
     }
+
+    /**
+     * Increases the bet amount by 10 chips, if betting is still open.
+     */
     private void addBet(){
         if (setBet) return;
         if (betAmount < Statistics.chips) {
@@ -74,6 +90,10 @@ public class Blackjack extends AppCompatActivity {
             betAmountView.setText("Current Bet: " + betAmount);
         }
     }
+
+    /**
+     * Decreases the bet amount by 10 chips, as long as it remains above the minimum.
+     */
     private void minusBet(){
         if (setBet) return;
         if (betAmount > 10) {
@@ -81,6 +101,10 @@ public class Blackjack extends AppCompatActivity {
             betAmountView.setText("Current Bet: " + betAmount);
         }
     }
+
+    /**
+     * Sets the current bet to the maximum number of available chips.
+     */
     private void betAll(){
         if (setBet) return;
         if (Statistics.chips <= 0) {
@@ -90,6 +114,11 @@ public class Blackjack extends AppCompatActivity {
             betAmountView.setText("Current Bet: " + betAmount);
         }
     }
+
+    /**
+     * Locks in the bet amount and starts the game if the amount is valid.
+     * Updates chip count and reveals hit/stand options.
+     */
     private void setBet() {
         if (setBet) return;
         if (betAmount > 0 && betAmount <= Statistics.chips) {
@@ -105,6 +134,11 @@ public class Blackjack extends AppCompatActivity {
             statusText.setText("Invalid bet amount.");
         }
     }
+
+    /**
+     * Starts or resets a round of Blackjack.
+     * Deals two cards each to the player and dealer, and updates the UI.
+     */
     private void startGame() {
         if (!setBet) {
             statusText.setText("Please place and set your bet.");
@@ -123,6 +157,14 @@ public class Blackjack extends AppCompatActivity {
         updateTxt(false);
         statusText.setText("Your move!");
     }
+
+    /**
+     * Handles the player's action to "Hit", adding a card to the hand.
+     * Ends the game with a loss if the player busts.
+     *
+     * @param imgPlayerHand LinearLayout containing player's card images.
+     * @param imgDealerHand LinearLayout containing dealer's card images.
+     */
     private void hit(LinearLayout imgPlayerHand, LinearLayout imgDealerHand) {
         if (gameOver) return;
         if(!setBet) return;
@@ -136,6 +178,14 @@ public class Blackjack extends AppCompatActivity {
             gameOver = true;
         }
     }
+
+    /**
+     * Handles the player's action to "Stand", finalizing their turn.
+     * The dealer draws until reaching 17 or higher, and the outcome is determined.
+     *
+     * @param imgPlayerHand LinearLayout containing player's card images.
+     * @param imgDealerHand LinearLayout containing dealer's card images.
+     */
     private void stand(LinearLayout imgPlayerHand, LinearLayout imgDealerHand) {
         if (gameOver) return;
         if (!setBet) return;
@@ -166,6 +216,13 @@ public class Blackjack extends AppCompatActivity {
         }
         gameOver = true;
     }
+
+    /**
+     * Updates the displayed text scores for both the player and dealer.
+     * Dealer's full score is shown only if specified.
+     *
+     * @param showDealerFull Whether to show the dealer's full hand value.
+     */
     private void updateTxt(boolean showDealerFull) {
         int playerValue = playerHand.getValue();
         int dealerValue = showDealerFull ? dealerHand.getValue() : dealerHand.getVisibleValue();
@@ -179,11 +236,11 @@ public class Blackjack extends AppCompatActivity {
     }
 
     /**
+     * This function calls the function that shows the card images onto the screen
      *
-     * @param showDealerFull
-     * @param imgPlayerHand
-     * @param imgDealerHand
-     * this function calls the function that shows the card images onto the screen
+     * @param showDealerFull Whether to show all dealer cards or keep one hidden.
+     * @param imgPlayerHand LinearLayout for player's cards.
+     * @param imgDealerHand LinearLayout for dealer's cards.
      */
     private void updateUI(boolean showDealerFull, LinearLayout imgPlayerHand, LinearLayout imgDealerHand) {
         playerHand.displayHand(this, true, imgPlayerHand);
