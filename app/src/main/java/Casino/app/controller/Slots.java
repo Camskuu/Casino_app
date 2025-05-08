@@ -16,7 +16,12 @@ import java.util.Random;
 
 import Casino.app.R;
 import Casino.app.model.slots.Wheel;
-
+/**
+ * Casino activity for the Casino app.
+ * Handles the UI and gameplay logic for the casino game.
+ *
+ * @author Ryan Vick
+ */
 public class Slots extends AppCompatActivity {
     private TextView winStatus, chipsNum, betAmountView;
     private ImageView img1, img2, img3;
@@ -27,6 +32,14 @@ public class Slots extends AppCompatActivity {
     private int betAmount = 10;
     private int winnings, currBet;
     public static final Random RANDOM = new Random();
+
+    /**
+     * generates a random long between two bounds
+     *
+     * @param lower lower bound
+     * @param upper upper bound
+     * @return randomly generated long within the bounds
+     */
     public static long randomLong(long lower, long upper){
         return lower + (long) (RANDOM.nextDouble() * (upper-lower));
     }
@@ -115,14 +128,14 @@ public class Slots extends AppCompatActivity {
                             if (wheel1.isStopped && wheel2.isStopped && wheel3.isStopped) {
 
                                 if (wheel1.finalImageIndex == wheel2.finalImageIndex && wheel2.finalImageIndex == wheel3.finalImageIndex) {
-                                    winnings = currBet * 5;     //all 3 img match
+                                    winnings = currBet * 5000000;     //all 3 img match
                                     winStatus.setText("You won " + winnings + " chips!");
                                     wins++;
                                     totalSpins++;
                                     chipsWon += winnings;
                                     jackpots++;
                                 } else if (wheel1.finalImageIndex == wheel2.finalImageIndex || wheel2.finalImageIndex == wheel3.finalImageIndex || wheel1.finalImageIndex == wheel3.finalImageIndex) {
-                                    winnings = currBet * 2;     // 2 img match
+                                    winnings = currBet * 200000;     // 2 img match
                                     winStatus.setText("You won " + winnings + " chips!");
                                     wins++;
                                     totalSpins++;
@@ -154,6 +167,10 @@ public class Slots extends AppCompatActivity {
         return wins;
     }
 
+    /**
+     * sets the number of wins. initialized to 0 on start
+     * @param wins the number of wins to set
+     */
     public static void setWins(int wins) {Slots.wins = wins;}
 
     /**
@@ -163,6 +180,10 @@ public class Slots extends AppCompatActivity {
         return losses;
     }
 
+    /**
+     * sets the number of losses. initialized to 0 on start
+     * @param losses the number of losses to set
+     */
     public static void setLosses(int losses){Slots.losses = losses;}
 
     /**
@@ -172,6 +193,10 @@ public class Slots extends AppCompatActivity {
         return chipsWon;
     }
 
+    /**
+     * sets the number of chipsWon. initialized to 0 on start
+     * @param chipsWon the number of chipsWon to set
+     */
     public static void setChipsWon(int chipsWon){Slots.chipsWon = chipsWon;}
 
     /**
@@ -181,6 +206,10 @@ public class Slots extends AppCompatActivity {
         return chipsLost;
     }
 
+    /**
+     * sets the number of chipsLost. initialized to 0 on start
+     * @param chipsLost the number of chipsLost to set
+     */
     public static void setChipsLost(int chipsLost){Slots.chipsLost = chipsLost;}
 
     /**
@@ -190,6 +219,10 @@ public class Slots extends AppCompatActivity {
         return totalSpins;
     }
 
+    /**
+     * sets the number of totalSpins. initialized to 0 on start
+     * @param totalSpins the number of totalSpins to set
+     */
     public static void setTotalSpins(int totalSpins) {Slots.totalSpins = totalSpins;}
 
     /**
@@ -199,5 +232,9 @@ public class Slots extends AppCompatActivity {
         return jackpots;
     }
 
+    /**
+     * sets the number of jackpots. initialized to 0 on start
+     * @param jackpots the number of jackpots to set
+     */
     public static void setJackpots(int jackpots){Slots.jackpots = jackpots;}
 }

@@ -3,9 +3,19 @@ package Casino.app.model.slots;
 import java.util.Random;
 
 import Casino.app.R;
-
+/**
+ * Creates and handles the spinning image 'wheel' called by Slots
+ * Handles image cycling and delay
+ *
+ * @author Ryan Vick
+ */
 public class Wheel extends Thread{
     public interface WheelListener {
+        /**
+         * called when a new image is selected during spinning
+         *
+         * @param img ID of the newly selected image
+         */
         void NewImage(int img);
     }
 
@@ -20,7 +30,13 @@ public class Wheel extends Thread{
     public boolean isStopped;
     private Random random = new Random();
 
-    //@param listener for the spinning wheel, duration of the spinning, and delay for start
+    /**
+     * Constructs a new Wheel instance.
+     *
+     * @param wheelListener listener to receive image updates.
+     * @param frameDuration duration between image frames.
+     * @param start delay before spinning begins
+     */
     public Wheel(WheelListener wheelListener, long frameDuration, long start){
         this.wheelListener = wheelListener;
         this.frameDuration = frameDuration;
