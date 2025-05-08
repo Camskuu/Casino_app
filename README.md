@@ -1,5 +1,6 @@
 # Casino-App 
 Rowdy Riches by High-Stakes Studios
+Also previously know as Casino-App
 
 TEAM MEMBERS:
 
@@ -16,6 +17,7 @@ INSTRUCTIONS:
  Launch the Application.
  Select which game the player wants to interact with using the buttons.
  Play the selected game and return to the main menu or exit the application when satisfied and won big numbers.
+ If the player runs of out chips, navigate to statistics page and add more chips using the button
 
 BLACKJACK:
 

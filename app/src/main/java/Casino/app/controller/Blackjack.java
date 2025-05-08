@@ -179,6 +179,13 @@ public class Blackjack extends AppCompatActivity {
         }
     }
 
+    /**
+     *
+     * @param showDealerFull
+     * @param imgPlayerHand
+     * @param imgDealerHand
+     * this function calls the function that shows the card images onto the screen
+     */
     private void updateUI(boolean showDealerFull, LinearLayout imgPlayerHand, LinearLayout imgDealerHand) {
         playerHand.displayHand(this, true, imgPlayerHand);
         dealerHand.displayHand(this, showDealerFull, imgDealerHand);
