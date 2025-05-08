@@ -12,12 +12,22 @@ TEAM MEMBERS:
 
 This app will have 5 pages and 3 games
 
-INSTRUCTIONS:
+CLONING INSTRUCTIONS:
+ Using URL:
+    In the Github where the project is located, select the button "Code" and copy the URL within the button's menu.
+    Navigate to Android Studio and within the project version control menu, select "Clone Repository", insert the link and clone.
+ Using Github Account Login:
+    Navigate to Android Studio's Project Version Control Menu, select "Clone Repository" and select "Github" to log in with need account.
+    Import the repository to a location and launch.
 
+APP INSTRUCTIONS:
+ Have a virtual device.
+ Install application within the device.
+ Wait for install to complete.
  Launch the Application.
  Select which game the player wants to interact with using the buttons.
  Play the selected game and return to the main menu or exit the application when satisfied and won big numbers.
- If the player runs of out chips, navigate to statistics page and add more chips using the button
+ If the player runs of out chips, navigate to statistics page and add more chips using the button.
 
 BLACKJACK:
 
@@ -55,3 +65,5 @@ ROULETTE:
    Place a bet depending on where the player thinks the arrow will land on the Roulette.
     Earnings depends on where the player places their chips and amount placed on the board.
     If the arrow lands does not land anywhere the player has chips bet, they lose all the chips on the board (rip bozo).
+    If there are multiple spaces bet on in a turn, then when the Roulette wheel stops, rewards are 
+        obtained based on how much the landed space correlates to spaces bet.
