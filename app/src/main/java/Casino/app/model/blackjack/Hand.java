@@ -65,6 +65,14 @@ public class Hand{
 
         return value;
     }
+
+    /**
+     *
+     * @param context
+     * @param showAll
+     * @param layout
+     * finds the image ID and calls addImg to add image to respective layouts
+     */
     public void displayHand(Context context, boolean showAll, LinearLayout layout) {
         layout.removeAllViews();  //clear previous cards
         for (int i = 0; i < cards.size(); i++) {
@@ -81,6 +89,14 @@ public class Hand{
         }
     }
 
+    /**
+     *
+     * @param layout
+     * @param imageView
+     * @param width
+     * @param height
+     * takes params of image and adds to layout
+     */
     private void addImg (LinearLayout layout, ImageView imageView, int width, int height) {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(width,height);
         params.setMargins(0,5,0,5);
