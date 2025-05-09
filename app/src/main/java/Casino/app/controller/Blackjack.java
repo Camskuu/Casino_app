@@ -3,6 +3,7 @@ package Casino.app.controller;
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 import Casino.app.R;
+import Casino.app.model.Stats.StatisticsModel;
 import Casino.app.model.blackjack.Deck;
 import Casino.app.model.blackjack.Hand;
 import android.view.View;
@@ -59,7 +60,7 @@ public class Blackjack extends AppCompatActivity {
         decreaseBet.setOnClickListener(v -> minusBet());
         maxBet.setOnClickListener(v -> betAll());
         setBetButton.setOnClickListener(v -> setBet());
-        chipsNum.setText("Number of chips: "+ Statistics.chips);
+        chipsNum.setText("Number of chips: "+ StatisticsModel.chips);
         PageMovement.pageMoving(this, R.id.homeButton, MainActivity.class);
         hitButton.setVisibility(View.GONE);
         standButton.setVisibility(View.GONE);
@@ -85,7 +86,7 @@ public class Blackjack extends AppCompatActivity {
      */
     private void addBet(){
         if (setBet) return;
-        if (betAmount < Statistics.chips) {
+        if (betAmount < StatisticsModel.chips) {
             betAmount += 10;
             betAmountView.setText("Current Bet: " + betAmount);
         }
@@ -107,10 +108,10 @@ public class Blackjack extends AppCompatActivity {
      */
     private void betAll(){
         if (setBet) return;
-        if (Statistics.chips <= 0) {
+        if (StatisticsModel.chips <= 0) {
             betAmount = 0;
         }else{
-            betAmount = Statistics.chips;
+            betAmount = StatisticsModel.chips;
             betAmountView.setText("Current Bet: " + betAmount);
         }
     }
@@ -121,11 +122,11 @@ public class Blackjack extends AppCompatActivity {
      */
     private void setBet() {
         if (setBet) return;
-        if (betAmount > 0 && betAmount <= Statistics.chips) {
+        if (betAmount > 0 && betAmount <= StatisticsModel.chips) {
             setBet = true;
             currBet = betAmount;
-            Statistics.chips -= betAmount;
-            chipsNum.setText("Number of chips: " + Statistics.chips);
+            StatisticsModel.chips -= betAmount;
+            chipsNum.setText("Number of chips: " + StatisticsModel.chips);
             chipsImage.setVisibility(View.GONE);
             hitButton.setVisibility(View.VISIBLE);
             standButton.setVisibility(View.VISIBLE);
@@ -173,8 +174,8 @@ public class Blackjack extends AppCompatActivity {
         updateTxt(false);
         if (playerHand.isBust()) {
             statusText.setText("You busted! Dealer wins.");
-            Statistics.addBlackjackGamePlayed();
-            Statistics.addBlackjackChipsLoss(currBet);
+            StatisticsModel.addBlackjackGamePlayed();
+            StatisticsModel.addBlackjackChipsLoss(currBet);
             gameOver = true;
         }
     }
@@ -197,22 +198,22 @@ public class Blackjack extends AppCompatActivity {
         updateUI(true, imgPlayerHand, imgDealerHand);
         int playerValue = playerHand.getValue();
         int dealerValue = dealerHand.getValue();
-        Statistics.addBlackjackGamePlayed();
+        StatisticsModel.addBlackjackGamePlayed();
         updateTxt(true);
 
         if (dealerHand.isBust() || playerValue > dealerValue) {
             statusText.setText("You win!");
-            Statistics.addBlackjackWin();
-            Statistics.chips += currBet * 2;
-            Statistics.addBlackjackChipsWon(currBet * 2);
-            chipsNum.setText("Number of chips: " + Statistics.chips);
+            StatisticsModel.addBlackjackWin();
+            StatisticsModel.chips += currBet * 2;
+            StatisticsModel.addBlackjackChipsWon(currBet * 2);
+            chipsNum.setText("Number of chips: " + StatisticsModel.chips);
         } else if (dealerValue > playerValue) {
             statusText.setText("Dealer wins!");
-            Statistics.addBlackjackChipsLoss(currBet);
+            StatisticsModel.addBlackjackChipsLoss(currBet);
 
         } else {
             statusText.setText("It's a tie!");
-            Statistics.chips += currBet;
+            StatisticsModel.chips += currBet;
         }
         gameOver = true;
     }

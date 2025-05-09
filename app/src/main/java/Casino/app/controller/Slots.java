@@ -15,6 +15,7 @@ import androidx.core.view.WindowInsetsCompat;
 import java.util.Random;
 
 import Casino.app.R;
+import Casino.app.model.Stats.StatisticsModel;
 import Casino.app.model.slots.Wheel;
 /**
  * Casino activity for the Casino app.
@@ -69,10 +70,10 @@ public class Slots extends AppCompatActivity {
         decreaseBet = findViewById(R.id.decreaseBet);
         maxBet = findViewById(R.id.maxBet);
 
-        chipsNum.setText("Number of chips: "+ Statistics.chips);
+        chipsNum.setText("Number of chips: "+ StatisticsModel.chips);
 
         increaseBet.setOnClickListener(v -> {       //increases the bet by 10
-            if (betAmount < Statistics.chips) {
+            if (betAmount < StatisticsModel.chips) {
                 betAmount += 10;
                 betAmountView.setText("" + betAmount);
             }
@@ -86,21 +87,21 @@ public class Slots extends AppCompatActivity {
         });
 
         maxBet.setOnClickListener(v -> {            //sets bet equal to num chips
-            betAmount = Statistics.chips;
+            betAmount = StatisticsModel.chips;
             betAmountView.setText("" + betAmount);
         });
 
         spinner.setOnClickListener(v -> {       //spin button on click
             if (!isStarted) {
-                if (Statistics.chips < betAmount) {
+                if (StatisticsModel.chips < betAmount) {
                     winStatus.setText("Not enough chips to bet!");  //check for sufficient chips
                     return;
                 }
 
                 winnings = 0;
                 currBet = betAmount;        //save current bet amount
-                Statistics.chips -= betAmount;      //update and display new chip amount
-                chipsNum.setText("Number of chips: " + Statistics.chips);
+                StatisticsModel.chips -= betAmount;      //update and display new chip amount
+                chipsNum.setText("Number of chips: " + StatisticsModel.chips);
 
                 //start spinning the wheels
                 wheel1 = new Wheel(img -> runOnUiThread(() -> img1.setImageResource(img)), 125, randomLong(0, 200));
@@ -128,14 +129,14 @@ public class Slots extends AppCompatActivity {
                             if (wheel1.isStopped && wheel2.isStopped && wheel3.isStopped) {
 
                                 if (wheel1.finalImageIndex == wheel2.finalImageIndex && wheel2.finalImageIndex == wheel3.finalImageIndex) {
-                                    winnings = currBet * 5000000;     //all 3 img match
+                                    winnings = currBet * 5;     //all 3 img match
                                     winStatus.setText("You won " + winnings + " chips!");
                                     wins++;
                                     totalSpins++;
                                     chipsWon += winnings;
                                     jackpots++;
                                 } else if (wheel1.finalImageIndex == wheel2.finalImageIndex || wheel2.finalImageIndex == wheel3.finalImageIndex || wheel1.finalImageIndex == wheel3.finalImageIndex) {
-                                    winnings = currBet * 200000;     // 2 img match
+                                    winnings = currBet * 2;     // 2 img match
                                     winStatus.setText("You won " + winnings + " chips!");
                                     wins++;
                                     totalSpins++;
@@ -146,8 +147,8 @@ public class Slots extends AppCompatActivity {
                                     totalSpins++;
                                     chipsLost += currBet;
                                 }
-                                Statistics.chips+=winnings;         //update num chips with winnings and display
-                                chipsNum.setText("Number of chips: " + Statistics.chips);
+                                StatisticsModel.chips+=winnings;         //update num chips with winnings and display
+                                chipsNum.setText("Number of chips: " + StatisticsModel.chips);
                                 spinner.setText("Spin");
                                 isStarted = false;
                             } else {

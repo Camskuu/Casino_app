@@ -14,6 +14,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
 import Casino.app.R;
+import Casino.app.model.Stats.StatisticsModel;
 
 /**
  * Activity class that handles the roulette game logic, UI elements, betting functionality, and wheel spinning animation.
@@ -39,7 +40,7 @@ public class Roulette extends AppCompatActivity {
      * Updates the displayed chip count in the UI.
      */
     private void updateChipDisplay() {
-        chipCountText.setText("[" + Statistics.chips + " Chips]");
+        chipCountText.setText("[" + StatisticsModel.chips + " Chips]");
     }
     /**
      * Updates the displayed bet size in the UI.
@@ -82,14 +83,14 @@ public class Roulette extends AppCompatActivity {
             }
         });
         increaseBet.setOnClickListener(v -> {
-            if (!isSpinning && Statistics.chips >= currentBetSize + 10) {
+            if (!isSpinning && StatisticsModel.chips >= currentBetSize + 10) {
                 currentBetSize += 10;
                 updateBetSizeText();
             }
         });
         maxBet.setOnClickListener(v -> {
-            if (!isSpinning && Statistics.chips > 0) {
-                currentBetSize = Statistics.chips;
+            if (!isSpinning && StatisticsModel.chips > 0) {
+                currentBetSize = StatisticsModel.chips;
                 updateBetSizeText();
             }
         });
@@ -113,7 +114,7 @@ public class Roulette extends AppCompatActivity {
             }
             int totalCost = 0;
             for (int val : betMap.values()) totalCost += val;
-            if (totalCost > Statistics.chips) {
+            if (totalCost > StatisticsModel.chips) {
                 Toast.makeText(this, "Not enough chips to cover your bets!", Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -154,7 +155,7 @@ public class Roulette extends AppCompatActivity {
                     String result = numbers[index];
                     String color = getColorForNumber(result);
                     resultText.setText("Result: " + result + " (" + color + ")");
-                    Statistics.addRouletteGame();
+                    StatisticsModel.addRouletteGame();
                     int totalWinAmount = 0;
                     boolean wonAnything = false;
 
@@ -163,7 +164,7 @@ public class Roulette extends AppCompatActivity {
                         int bet = betMap.get(result);
                         int win = bet * 35;
                         totalWinAmount += win;
-                        Statistics.addRouletteChipsWon(win);
+                        StatisticsModel.addRouletteChipsWon(win);
                         wonAnything = true;
                         Toast.makeText(Roulette.this, "You won on " + result + "! (+ " + win + ")", Toast.LENGTH_SHORT).show();
                     }
@@ -173,7 +174,7 @@ public class Roulette extends AppCompatActivity {
                         int bet = betMap.get("Red");
                         int win = bet;
                         totalWinAmount += win;
-                        Statistics.addRouletteChipsWon(win);
+                        StatisticsModel.addRouletteChipsWon(win);
                         wonAnything = true;
                         Toast.makeText(Roulette.this, "You won on Red! (+ " + win + ")", Toast.LENGTH_SHORT).show();
                     }
@@ -181,7 +182,7 @@ public class Roulette extends AppCompatActivity {
                         int bet = betMap.get("Black");
                         int win = bet;
                         totalWinAmount += win;
-                        Statistics.addRouletteChipsWon(win);
+                        StatisticsModel.addRouletteChipsWon(win);
                         wonAnything = true;
                         Toast.makeText(Roulette.this, "You won on Black! (+ " + win + ")", Toast.LENGTH_SHORT).show();
                     }
@@ -193,7 +194,7 @@ public class Roulette extends AppCompatActivity {
                             int bet = betMap.get("1st 12");
                             int win = bet * 2;
                             totalWinAmount += win;
-                            Statistics.addRouletteChipsWon(win);
+                            StatisticsModel.addRouletteChipsWon(win);
                             wonAnything = true;
                             Toast.makeText(Roulette.this, "You won on 1st 12! (+ " + win + ")", Toast.LENGTH_SHORT).show();
                         }
@@ -201,7 +202,7 @@ public class Roulette extends AppCompatActivity {
                             int bet = betMap.get("2nd 12");
                             int win = bet * 2;
                             totalWinAmount += win;
-                            Statistics.addRouletteChipsWon(win);
+                            StatisticsModel.addRouletteChipsWon(win);
                             wonAnything = true;
                             Toast.makeText(Roulette.this, "You won on 2nd 12! (+ " + win + ")", Toast.LENGTH_SHORT).show();
                         }
@@ -209,7 +210,7 @@ public class Roulette extends AppCompatActivity {
                             int bet = betMap.get("3rd 12");
                             int win = bet * 2;
                             totalWinAmount += win;
-                            Statistics.addRouletteChipsWon(win);
+                            StatisticsModel.addRouletteChipsWon(win);
                             wonAnything = true;
                             Toast.makeText(Roulette.this, "You won on 3rd 12! (+ " + win + ")", Toast.LENGTH_SHORT).show();
                         }
@@ -233,14 +234,14 @@ public class Roulette extends AppCompatActivity {
                             }
                         }
                         if (!won) {
-                            Statistics.chips -= betAmount;
-                            Statistics.addRouletteChipsLost(betAmount);
+                            StatisticsModel.chips -= betAmount;
+                            StatisticsModel.addRouletteChipsLost(betAmount);
                         }
                     }
                     if (wonAnything) {
-                        Statistics.addRouletteWin();
+                        StatisticsModel.addRouletteWin();
                     }
-                    Statistics.chips += totalWinAmount;
+                    StatisticsModel.chips += totalWinAmount;
                     updateChipDisplay();
 
                     isSpinning = false;
